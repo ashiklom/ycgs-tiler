@@ -1,0 +1,19 @@
+[project]
+name = "ycgs-tiler-tools"
+version = "0.1.0"
+description = "Benchmarks, PMTiles builds and helpers for the ycgs-tiler experiments (the tiler itself is tiler/)"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.35",
+    "httpx[http2]>=0.28",
+    "pyyaml>=6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
