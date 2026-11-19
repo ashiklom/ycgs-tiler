@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1
 # Lambda container image (arm64, Python 3.14 managed base image; SnapStart-capable).
 # Build:  docker buildx build --platform linux/arm64 -t ycgs-titiler .
+# The same code as a batch image (PMTiles builds on AWS Batch):
+#         docker buildx build --platform linux/arm64 --target batch -t ycgs-tiler-batch .
 
 ARG PYTHON_VERSION=3.14
 
@@ -21,12 +23,20 @@ RUN find /asset -type d \( -name tests -o -name test \) -prune -exec rm -rf {} +
 
 # region final
 # ---------------------------------------------------------------------------
-FROM public.ecr.aws/lambda/python:${PYTHON_VERSION}
+FROM public.ecr.aws/lambda/python:${PYTHON_VERSION} AS app
 COPY --from=builder /asset ${LAMBDA_TASK_ROOT}
 # rasterio's wheel links against the system libexpat, which the base image lacks
 COPY --from=builder /usr/lib64/libexpat.so.1 /usr/lib64/
 COPY src/ycgs_titiler ${LAMBDA_TASK_ROOT}/ycgs_titiler
 RUN python -m compileall -q ${LAMBDA_TASK_ROOT}/ycgs_titiler \
  && python -c "from ycgs_titiler.handler import handler; print('import OK')"
+
+# Batch: the PMTiles builder (python -m ycgs_titiler.pmtiles_build ...).
+FROM app AS batch
+ENV PYTHONPATH=/var/task
+ENTRYPOINT ["python3", "-m", "ycgs_titiler.pmtiles_build"]
+
+# Lambda (the default target: last stage).
+FROM app AS lambda
 CMD ["ycgs_titiler.handler.handler"]
 # endregion final

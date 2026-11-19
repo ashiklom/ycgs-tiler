@@ -12,6 +12,7 @@ dependencies = [
     "cachetools>=6",
     "boto3",
     "httpx>=0.28",
+    "pmtiles>=3.4",
 ]
 
 [dependency-groups]
