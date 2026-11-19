@@ -16,9 +16,11 @@ set-password user="test":
 token:
   @uv run bench/auth.py
 
-# Tiler unit tests
+# Tests: tiler (pytest), the edge JWT check (node), the OpenTofu module plans
 test:
   cd tiler && uv run pytest -q
+  node --test terraform/modules/cdn/tests/auth.test.mjs
+  cd terraform/modules/titiler && tofu init -backend=false -input=false >/dev/null && tofu test
 
 # frontend/products.json and frontend/config.json (after `just config`)
 frontend-data:
