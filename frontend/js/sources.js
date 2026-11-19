@@ -19,6 +19,7 @@ export const BACKENDS = {
   ogc: { label: "2. OGC dispatcher", variants: ["direct", "cloudfront", "direct+proxy", "cloudfront+proxy"] },
   pmtiles: { label: "3. Static PMTiles", variants: ["cloudfront", "s3"] },
   hybrid: { label: "4. Hybrid", variants: ["direct", "cloudfront"] },
+  slim: { label: "2b. OGC dispatcher, slim (zip + router)", variants: ["direct", "cloudfront", "direct+proxy", "cloudfront+proxy"] },
 };
 
 const R = 20037508.342789244;

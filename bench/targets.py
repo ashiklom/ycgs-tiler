@@ -35,7 +35,8 @@ sys.path.insert(0, str(ROOT / "tiler" / "src"))
 from auth import Tokens, config
 from ycgs_titiler.ogc import products as P
 
-STACKS = {"dev-tiler": "02-dev-tiler", "ogc": "03-ogc", "hybrid": "05-hybrid", "pmtiles": "04-pmtiles"}
+STACKS = {"dev-tiler": "02-dev-tiler", "ogc": "03-ogc", "hybrid": "05-hybrid", "pmtiles": "04-pmtiles",
+          "slim": "06-slim"}
 
 
 @dataclass

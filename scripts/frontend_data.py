@@ -71,7 +71,7 @@ def config_json() -> dict:
         "cognito": {k: shared[k] for k in ("region", "user_pool_id", "client_id", "identity_pool_id")},
         "backends": {},
     }
-    for name, stack in (("dev-tiler", "02-dev-tiler"), ("ogc", "03-ogc"), ("hybrid", "05-hybrid")):
+    for name, stack in (("dev-tiler", "02-dev-tiler"), ("ogc", "03-ogc"), ("hybrid", "05-hybrid"), ("slim", "06-slim")):
         if stack in cfg:
             s = cfg[stack]
             out["backends"][name] = {

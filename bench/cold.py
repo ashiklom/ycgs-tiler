@@ -33,6 +33,18 @@ PROBES = {
                   "ecmwf": "/datasets/era5-land-t2m/celsius/tiles/WebMercatorQuad/6/18/23.png?tilesize=512"},
 }
 PROBES["hybrid"] = PROBES["ogc"]
+PROBES["slim"] = PROBES["ogc"]
+# Answered by the router alone (slim): OGC metadata, and an outside provider's redirect (noaa only).
+ROUTER_ONLY = {"collections": "/collections/era5-t2m", "redirect": "/xyz/landsat-truecolor/11/604/765.png"}
+
+
+def fresh_unpublished(fn: str, region: str) -> None:
+    """New execution environments for a function invoked unqualified (the router)."""
+    lam = boto3.client("lambda", region_name=region)
+    cfg = lam.get_function_configuration(FunctionName=fn)
+    env = cfg["Environment"]["Variables"] | {"BENCH_COLD": str(time.time())}
+    lam.update_function_configuration(FunctionName=fn, Environment={"Variables": env})
+    lam.get_waiter("function_updated_v2").wait(FunctionName=fn)
 
 
 def fresh(fn: str, region: str) -> str:
@@ -50,7 +62,7 @@ def fresh(fn: str, region: str) -> str:
 def init_reports(fn: str, region: str, since_ms: int) -> list[dict]:
     logs = boto3.client("logs", region_name=region)
     out = []
-    for _ in range(12):  # logs arrive with a delay
+    for _ in range(6):  # logs arrive with a delay
         ev = logs.filter_log_events(logGroupName=f"/aws/lambda/{fn}", startTime=since_ms,
                                     filterPattern='"platform.initReport"').get("events", [])
         out = [json.loads(e["message"])["record"] for e in ev]
@@ -71,8 +83,17 @@ def main() -> None:
     rows = []
     for run in range(a.runs):
         for d, info in deps.items():
-            for what, path in (("healthz", "/healthz"), ("tile", PROBES[a.backend][d])):
+            router = info.get("router_function")
+            probes = [("healthz", "/healthz")]
+            if router:  # what the router answers alone, then a tile both functions start for
+                probes += [("collections", ROUTER_ONLY["collections"])]
+                if d == "noaa":
+                    probes += [("redirect", ROUTER_ONLY["redirect"])]
+            probes += [("tile", PROBES[a.backend][d])]
+            for what, path in probes:
                 fresh(info["function_name"], info["region"])
+                if router:
+                    fresh_unpublished(router, info["region"])
                 since = int(time.time() * 1000)
                 hdr = tokens.header()
                 t0 = time.perf_counter()
@@ -82,6 +103,9 @@ def main() -> None:
                 r2 = httpx.get(info["api_endpoint"] + path, headers=hdr, timeout=60)
                 warm = (time.perf_counter() - t1) * 1000
                 inits = init_reports(info["function_name"], info["region"], since)
+                if router:
+                    inits = [dict(i, function="router") for i in init_reports(router, info["region"], since)] + [
+                        dict(i, function="tiler") for i in inits]
                 row = {"backend": a.backend, "deployment": d, "run": run, "request": what, "status": r.status_code,
                        "cold_ms": round(ms), "warm_status": r2.status_code, "warm_ms": round(warm), "init": inits}
                 rows.append(row)
