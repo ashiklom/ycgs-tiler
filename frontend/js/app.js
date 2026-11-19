@@ -81,8 +81,9 @@ export class Slot {
   constructor({ backend, variant, provider = null, label }) {
     Object.assign(this, { backend, variant, provider, label });
     this.meter = new Meter();
-    this.loadedAt = 0;
+    this.lastDone = 0;
     this.layerId = null;
+    this.deck = null; // set by the page: settled() asks the layer whether its viewport is loaded
   }
 
   setProduct(product, cfg, catalog) {
@@ -102,6 +103,7 @@ export class Slot {
     if (!this.load) return null;
     const p = this.product;
     const load = this.load;
+    this.fullId = extra.id ?? this.layerId;
     return new TileLayer({
       id: this.layerId,
       tileSize: 512,
@@ -110,11 +112,12 @@ export class Slot {
       maxRequests: 8,
       refinementStrategy: "best-available",
       getTileData: async ({ index: { x, y, z }, signal }) => {
-        const img = await load(z, x, y, signal);
-        return img instanceof ImageData ? createImageBitmap(img) : img;
-      },
-      onViewportLoad: () => {
-        this.loadedAt = performance.now();
+        try {
+          const img = await load(z, x, y, signal);
+          return img instanceof ImageData ? await createImageBitmap(img) : img;
+        } finally {
+          this.lastDone = performance.now();
+        }
       },
       onTileError: (e) => console.warn(`${this.backend}:${this.variant} tile error:`, e?.message || e),
       renderSubLayers: (props) => {
@@ -125,17 +128,31 @@ export class Slot {
     });
   }
 
-  /** Resolves when this slot's tiles for the current view are in (ms since t0), or after a timeout. */
+  /** The deck.gl TileLayer instance (for isLoaded). */
+  instance() {
+    return this.deck?.layerManager?.getLayers().find((l) => l.id === this.fullId);
+  }
+
+  /**
+   * Resolves when this slot's tiles for the current view are in: the layer's
+   * selected tiles are all loaded and no request is in flight, for 100 ms.
+   * ms = from t0 to the last tile completed after t0 (0 if the view needed no
+   * new tile). (onViewportLoad can't be used: it only fires when a view goes
+   * from not loaded to loaded.)
+   */
   async settled(t0, timeout = 90000) {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
     const start = performance.now();
-    await new Promise((r) => setTimeout(r, 50));
+    for (let i = 0; i < 3; i++) await frame(); // the view change reaches the layer
     while (performance.now() - start < timeout) {
       if (!this.load) return { ms: NaN, error: this.error };
-      if (this.loadedAt > t0 && this.meter.pending === 0) {
-        await new Promise((r) => setTimeout(r, 150));
-        if (this.meter.pending === 0) return { ms: this.loadedAt - t0 };
+      const ok = () => this.instance()?.isLoaded && this.meter.pending === 0;
+      if (ok()) {
+        await sleep(100);
+        if (ok()) return { ms: Math.max(this.lastDone - t0, 0) };
       }
-      await new Promise((r) => setTimeout(r, 25));
+      await sleep(25);
     }
     return { ms: NaN, timeout: true };
   }

@@ -52,7 +52,10 @@ function sync() {
 function rebuild() {
   const p = catalog.byId[$("product").value];
   slots = opts.filter((o) => chosen.has(o.key)).map((o) => new Slot(o));
-  for (const s of slots) s.setProduct(p, cfg, catalog);
+  for (const s of slots) {
+    s.setProduct(p, cfg, catalog);
+    s.deck = deck;
+  }
   const cells = layout(slots.length);
   deck.setProps({
     views: cells.map((c, i) => new MapView({ id: `v${i}`, x: `${c.x * 100}%`, y: `${c.y * 100}%`, width: `${c.w * 100}%`, height: `${c.h * 100}%`, controller: true, repeat: true })),

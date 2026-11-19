@@ -47,6 +47,7 @@ function rebuild() {
   const c = opts.find((o) => o.key === $("backend").value);
   if (document.activeElement !== $("provider")) providers(p);
   slot = new Slot({ ...c, provider: $("provider").value || null });
+  slot.deck = deck;
   slot.setProduct(p, cfg, catalog);
   location.hash = new URLSearchParams({ product: p.id, backend: c.key }).toString();
   render();
