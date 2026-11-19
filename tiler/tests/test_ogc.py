@@ -123,3 +123,10 @@ def test_pc_search_body_filters():
     ops = [a["op"] for a in body["filter"]["args"]]
     assert ops == ["anyinteracts", "in", "<="]
     assert body["filter"]["args"][2]["args"] == [{"property": "eo:cloud_cover"}, 20]
+
+
+def test_cors_preflight_allows_the_token(client):
+    r = client.options("/xyz/goes-lst/5/9/11.png", headers={
+        "Origin": "http://localhost:8090", "Access-Control-Request-Method": "GET",
+        "Access-Control-Request-Headers": "authorization"})
+    assert r.status_code == 200 and "authorization" in r.headers["access-control-allow-headers"].lower()

@@ -182,8 +182,12 @@ def create_app() -> FastAPI:
 
             hybrid = PMTilesSource(settings.pmtiles_index)
         app.add_middleware(OGCMiddleware, hybrid=hybrid)
+    # Preflights reach the app through API Gateway's OPTIONS route: allow the bearer token.
     app.add_middleware(
-        CORSMiddleware, allow_origins=[o.strip() for o in settings.cors_origins.split(",")], allow_methods=["GET"]
+        CORSMiddleware,
+        allow_origins=[o.strip() for o in settings.cors_origins.split(",")],
+        allow_methods=["GET", "HEAD"],
+        allow_headers=["authorization", "range"],
     )
     app.add_middleware(EdgeMiddleware, secret=settings.origin_verify)
     # endregion middleware-order
