@@ -112,7 +112,8 @@ def pct(values: list[float], p: float) -> float:
 
 def summarize(results: list[StepResult]) -> dict:
     reqs = [r for s in results for r in s.requests]
-    ok = [r for r in reqs if r.error is None and 200 <= r.status < 300]
+    # 404 is the tiler's "outside the data", 204 the dispatcher's: empty tiles, not failures.
+    ok = [r for r in reqs if r.error is None and (200 <= r.status < 300 or r.status == 404)]
     return {
         "path_ms": sum(s.wall_ms for s in results),
         "steps_ms": {s.name: round(s.wall_ms, 1) for s in results},

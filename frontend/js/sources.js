@@ -47,7 +47,7 @@ export class Meter {
       const r = await fetch(url, opts);
       const buf = r.status === 204 ? new ArrayBuffer(0) : await r.arrayBuffer();
       this.bytes += buf.byteLength;
-      if (!r.ok) this.errors++;
+      if (!r.ok && r.status !== 404) this.errors++; // 404: the tiler's "outside the data" (empty tile)
       return { status: r.status, ok: r.ok, buf, type: r.headers.get("content-type") || "" };
     } catch (e) {
       if (e.name !== "AbortError") this.errors++;
