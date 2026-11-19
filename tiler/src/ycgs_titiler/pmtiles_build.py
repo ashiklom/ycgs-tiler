@@ -363,7 +363,14 @@ def write_index(bucket: str, prefix: str) -> dict:
             head = s3.get_object(Bucket=bucket, Key=obj["Key"], Range="bytes=0-16383")["Body"].read()
             h = deserialize_header(head[:127])
             meta_bytes = head[h["metadata_offset"]:h["metadata_offset"] + h["metadata_length"]]
-            meta = json.loads(meta_bytes) if len(meta_bytes) == h["metadata_length"] else {}
+            if len(meta_bytes) < h["metadata_length"]:
+                meta_bytes = s3.get_object(Bucket=bucket, Key=obj["Key"], Range=(
+                    f"bytes={h['metadata_offset']}-{h['metadata_offset'] + h['metadata_length'] - 1}"))["Body"].read()
+            if h["internal_compression"] == Compression.GZIP:
+                import gzip
+
+                meta_bytes = gzip.decompress(meta_bytes)
+            meta = json.loads(meta_bytes)
             pid = meta.get("product") or obj["Key"].rsplit("/", 2)[-2]
             entries[pid].append({
                 "key": obj["Key"], "datetime": meta.get("datetime"), "bytes": obj["Size"],
