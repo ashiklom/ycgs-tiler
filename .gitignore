@@ -30,3 +30,5 @@ pmtiles/out/
 
 # Generated deployment packages (Lambda@Edge, guard)
 .build/
+terraform/modules/*/.terraform.lock.hcl
+!terraform/modules/titiler/.terraform.lock.hcl

@@ -19,7 +19,7 @@ data "aws_caller_identity" "current" {}
 
 # region guard-locals
 locals {
-  guard_distributions = concat([aws_cloudfront_distribution.this.id], var.guard_extra_distribution_ids)
+  guard_distributions = concat([module.cdn.id], var.guard_extra_distribution_ids)
   guard_functions = concat(
     [for m in [module.nasa, module.noaa, module.ecmwf] : { name = m.function_name, region = m.region }],
     var.guard_extra_functions,

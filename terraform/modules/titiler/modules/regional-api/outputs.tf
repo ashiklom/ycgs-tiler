@@ -1,5 +1,5 @@
 output "api_endpoint" {
-  description = "API Gateway endpoint (https://...); requests must come through CloudFront"
+  description = "API Gateway endpoint (https://...); requests need a Bearer JWT"
   value       = aws_apigatewayv2_api.this.api_endpoint
 }
 
@@ -37,4 +37,18 @@ output "reserved_concurrency" {
 output "snap_start" {
   description = "SnapStart apply_on: PublishedVersions or None"
   value       = try(aws_lambda_function.this.snap_start[0].apply_on, "None")
+}
+
+output "function_url" {
+  description = "Function URL of the live alias (IAM auth: only CloudFront via OAC)"
+  value       = aws_lambda_function_url.live.function_url
+}
+
+output "function_url_domain" {
+  value = trimsuffix(replace(aws_lambda_function_url.live.function_url, "https://", ""), "/")
+}
+
+output "authorizer_issuer" {
+  description = "Issuer the direct endpoint's JWT authorizer accepts"
+  value       = aws_apigatewayv2_authorizer.jwt.jwt_configuration[0].issuer
 }

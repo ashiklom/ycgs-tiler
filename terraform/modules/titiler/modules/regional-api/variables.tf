@@ -39,7 +39,30 @@ variable "reserved_concurrency" {
 variable "snap_start" {
   type        = bool
   description = "Lambda SnapStart on published versions"
+  default     = false
+}
+
+variable "jwt" {
+  type        = object({ issuer = string, client_id = string })
+  description = "Cognito issuer and app client: the API Gateway route requires one of its tokens"
+}
+
+variable "cors_origins" {
+  type        = list(string)
+  description = "Origins allowed by API Gateway's CORS configuration"
+  default     = ["*"]
+}
+
+variable "cloudfront" {
+  type        = bool
+  description = "Let a CloudFront distribution (cloudfront_distribution_arn) call the function URL"
   default     = true
+}
+
+variable "cloudfront_distribution_arn" {
+  type        = string
+  description = "Distribution allowed to call the function URL (through OAC)"
+  default     = null
 }
 
 variable "keep_versions" {

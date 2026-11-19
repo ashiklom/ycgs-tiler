@@ -356,3 +356,17 @@ output "edge_auth_function" {
   description = "Lambda@Edge JWT check (us-east-1); replicas take hours to delete after the distribution is gone"
   value       = aws_lambda_function.auth.qualified_arn
 }
+
+output "routes" {
+  description = "Path pattern -> origin id of the ordered cache behaviors"
+  value       = { for r in var.routes : r.path => r.origin }
+}
+
+output "default_origin" {
+  value = var.default_origin
+}
+
+output "origin_shield_regions" {
+  description = "Origin id -> Origin Shield region (empty with origin_shield = false)"
+  value       = var.origin_shield ? { for k, o in var.origins : k => lookup(local.shield_region_for, o.region, o.region) } : {}
+}

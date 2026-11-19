@@ -28,8 +28,8 @@ variable "reserved_concurrency" {
 
 variable "snap_start" {
   type        = map(bool)
-  description = "Lambda SnapStart per deployment: fast cold starts, but each published version's cached snapshot is billed around the clock (memory x ~$0.0000015 per GB-s, ~$8/month for 2 GB) whether or not it is invoked"
-  default     = { nasa = true, noaa = true, ecmwf = true }
+  description = "Lambda SnapStart per deployment: fast cold starts, but each published version's cached snapshot is billed around the clock (memory x ~$0.0000015 per GB-s, ~$8/month for 2 GB) whether or not it is invoked. Off for the benchmark deployments"
+  default     = { nasa = false, noaa = false, ecmwf = false }
 }
 
 variable "keep_versions" {
@@ -56,8 +56,13 @@ variable "throttling_burst_limit" {
 
 variable "cors_origins" {
   type        = list(string)
-  description = "Allowed CORS origins (\"*\" for any)"
+  description = "Allowed CORS origins on the direct (API Gateway) endpoints (\"*\" for any; the JWT is what grants access). CloudFront always allows any origin"
   default     = ["*"]
+}
+
+variable "jwt" {
+  type        = object({ issuer = string, client_id = string })
+  description = "Cognito issuer and app client (auth module output jwt): every request needs one of its tokens as a Bearer token"
 }
 
 variable "price_class" {

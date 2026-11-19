@@ -1,5 +1,6 @@
-# One regional titiler deployment: Lambda (container image, SnapStart, "live"
-# alias) and an API Gateway HTTP API in front of it.
+# One regional titiler deployment: Lambda (container image, optional SnapStart,
+# "live" alias), an API Gateway HTTP API with a JWT authorizer in front of it
+# (direct access), and a function URL that only CloudFront may call (OAC).
 
 terraform {
   required_providers {
@@ -97,7 +98,7 @@ resource "aws_lambda_function" "this" {
   #checkov:skip=CKV_AWS_117:Reads public/Earthdata endpoints over the internet; a VPC would only add a NAT gateway
   #checkov:skip=CKV_AWS_116:Synchronous API; a dead-letter queue does not apply
   #checkov:skip=CKV_AWS_272:Images are built and pushed by this stack; no code signing
-  #checkov:skip=CKV_AWS_173:Environment holds no credentials (only the CloudFront origin token); credentials come from Secrets Manager at init
+  #checkov:skip=CKV_AWS_173:Environment holds no credentials; credentials come from Secrets Manager at init
   function_name = var.name
   role          = aws_iam_role.lambda.arn
   package_type  = "Image"
@@ -208,6 +209,27 @@ resource "terraform_data" "prune_versions" {
 resource "aws_apigatewayv2_api" "this" {
   name          = var.name
   protocol_type = "HTTP"
+
+  # API Gateway answers preflights itself (they carry no token) and sets the
+  # CORS headers on every response.
+  cors_configuration {
+    allow_origins  = var.cors_origins
+    allow_methods  = ["GET", "HEAD", "OPTIONS"]
+    allow_headers  = ["authorization", "range"]
+    expose_headers = ["content-length", "x-ycgs-datetime", "x-ycgs-source", "x-ycgs-provider"]
+    max_age        = 7200
+  }
+}
+
+resource "aws_apigatewayv2_authorizer" "jwt" {
+  api_id           = aws_apigatewayv2_api.this.id
+  name             = "cognito"
+  authorizer_type  = "JWT"
+  identity_sources = ["$request.header.Authorization"]
+  jwt_configuration {
+    issuer   = var.jwt.issuer
+    audience = [var.jwt.client_id] # matches aud (ID tokens) or client_id (access tokens)
+  }
 }
 
 resource "aws_apigatewayv2_integration" "lambda" {
@@ -219,10 +241,11 @@ resource "aws_apigatewayv2_integration" "lambda" {
 }
 
 resource "aws_apigatewayv2_route" "default" {
-  #checkov:skip=CKV_AWS_309:Public tile API; the app rejects requests without CloudFront's X-Origin-Verify header
-  api_id    = aws_apigatewayv2_api.this.id
-  route_key = "$default"
-  target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+  api_id             = aws_apigatewayv2_api.this.id
+  route_key          = "$default"
+  target             = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+  authorization_type = "JWT"
+  authorizer_id      = aws_apigatewayv2_authorizer.jwt.id
 }
 
 resource "aws_cloudwatch_log_group" "api" {
@@ -269,6 +292,39 @@ resource "aws_lambda_permission" "api" {
   source_arn    = "${aws_apigatewayv2_api.this.execution_arn}/*/*"
 }
 # endregion permission
+
+# region function-url
+# CloudFront's origin: a function URL on the live alias that only accepts
+# requests signed by the distribution (OAC); the token is checked at the edge.
+resource "aws_lambda_function_url" "live" {
+  function_name      = aws_lambda_function.this.function_name
+  qualifier          = aws_lambda_alias.live.name
+  authorization_type = "AWS_IAM"
+}
+
+resource "aws_lambda_permission" "cloudfront_url" {
+  count                  = var.cloudfront ? 1 : 0
+  statement_id           = "AllowCloudFrontFunctionUrl"
+  action                 = "lambda:InvokeFunctionUrl"
+  function_name          = aws_lambda_function.this.function_name
+  qualifier              = aws_lambda_alias.live.name
+  principal              = "cloudfront.amazonaws.com"
+  source_arn             = var.cloudfront_distribution_arn
+  function_url_auth_type = "AWS_IAM"
+}
+
+# Function URLs also need InvokeFunction (scoped to calls through the URL).
+resource "aws_lambda_permission" "cloudfront_invoke" {
+  count                    = var.cloudfront ? 1 : 0
+  statement_id             = "AllowCloudFrontInvokeViaUrl"
+  action                   = "lambda:InvokeFunction"
+  function_name            = aws_lambda_function.this.function_name
+  qualifier                = aws_lambda_alias.live.name
+  principal                = "cloudfront.amazonaws.com"
+  source_arn               = var.cloudfront_distribution_arn
+  invoked_via_function_url = true
+}
+# endregion function-url
 
 # region lookup-cache
 # --------------------------------------------------------------------------

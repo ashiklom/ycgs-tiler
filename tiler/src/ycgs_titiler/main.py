@@ -64,8 +64,14 @@ def allowed_cog_url(url: Annotated[str, Query(description="Dataset URL (allow-li
 
 # region edge-middleware
 class EdgeMiddleware:
-    """Requests must come through CloudFront (shared secret header), and URLs the
-    app builds (TileJSON) use the CloudFront host rather than API Gateway's."""
+    """URLs the app builds (TileJSON) use the viewer's host (CloudFront's, passed
+    on as X-YCGS-Host by the edge function) rather than the origin's.
+
+    Access is checked before requests get here: a Cognito JWT by API Gateway
+    (direct endpoints) or at the edge (CloudFront, whose function URL origin
+    accepts only OAC-signed requests). The optional shared secret is kept for
+    deployments without either.
+    """
 
     def __init__(self, app: ASGIApp, secret: str | None):
         self.app, self.secret = app, secret.encode() if secret else None
@@ -75,18 +81,15 @@ class EdgeMiddleware:
             await self.app(scope, receive, send)
             return
         headers = dict(scope["headers"])
-        if self.secret is not None:
-            if not hmac.compare_digest(headers.get(b"x-origin-verify", b""), self.secret):
-                body = json.dumps({"detail": "Forbidden"}).encode()
-                await send(
-                    {"type": "http.response.start", "status": 403, "headers": [(b"content-type", b"application/json")]}
-                )
-                await send({"type": "http.response.body", "body": body})
-                return
-            if fwd := headers.get(b"x-ycgs-host"):
-                scope = dict(scope)
-                scope["headers"] = [(k, v) for k, v in scope["headers"] if k != b"host"] + [(b"host", fwd)]
-                scope["scheme"] = "https"
+        if self.secret is not None and not hmac.compare_digest(headers.get(b"x-origin-verify", b""), self.secret):
+            body = json.dumps({"detail": "Forbidden"}).encode()
+            await send({"type": "http.response.start", "status": 403, "headers": [(b"content-type", b"application/json")]})
+            await send({"type": "http.response.body", "body": body})
+            return
+        if fwd := headers.get(b"x-ycgs-host"):
+            scope = dict(scope)
+            scope["headers"] = [(k, v) for k, v in scope["headers"] if k != b"host"] + [(b"host", fwd)]
+            scope["scheme"] = "https"
         await self.app(scope, receive, send)
 
 

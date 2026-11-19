@@ -101,6 +101,16 @@ def test_tilejson_uses_cloudfront_host(client):
     )
 
 
+def test_forwarded_host_without_origin_secret(client, monkeypatch):
+    """JWT deployments set no origin secret: the edge's X-YCGS-Host still applies."""
+    monkeypatch.setattr(settings, "origin_verify", None)
+    c = TestClient(create_app())
+    r = c.get("/datasets/t2m/celsius/WebMercatorQuad/tilejson.json?datetime=2026-07-20T05:00",
+              headers={"x-ycgs-host": "d123.cloudfront.net"})
+    assert r.status_code == 200, r.text
+    assert r.json()["tiles"][0].startswith("https://d123.cloudfront.net/datasets/t2m/")
+
+
 def test_catalog_and_times(client):
     assert client.get("/datasets").json()["t2m"]["deployment"] == "ecmwf"
     r = client.get("/datasets/t2m/times?start=2026-07-20T10:00&end=2026-07-20T12:00")

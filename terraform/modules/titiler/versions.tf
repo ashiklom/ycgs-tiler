@@ -12,13 +12,13 @@ terraform {
       # aws.ecmwf: nearest to ECMWF's data centre (eu-south-1 if the account opted in, else eu-central-1).
       configuration_aliases = [aws.nasa, aws.noaa, aws.ecmwf]
     }
-    random = {
-      source  = "hashicorp/random"
-      version = "~> 3.6"
-    }
     archive = {
       source  = "hashicorp/archive"
       version = "~> 2.4"
+    }
+    http = {
+      source  = "hashicorp/http"
+      version = "~> 3.4"
     }
   }
 }

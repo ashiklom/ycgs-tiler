@@ -18,3 +18,10 @@ Changes made while copying (the "vendor" commit), so the copy works in this layo
 
 Every later change to these files is its own commit in this repository's history (`git log -- tiler terraform/modules/titiler`).
 The design documentation for the tiler as vendored stays in the source repository: `docs/tiler/`.
+
+## Changes for the benchmark deployments
+
+See [dev-tiler.md](dev-tiler.md). In short: SnapStart off by default, Cognito JWT instead of the shared
+CloudFront secret and CORS allow-list, CloudFront through the shared `cdn` module (Lambda@Edge JWT check,
+function URL origins behind OAC). `examples/test` was dropped: it was driven by the source repository's
+`scripts/aws-tests/`; the deployments are stacks in ycgs-aws-infra instead.

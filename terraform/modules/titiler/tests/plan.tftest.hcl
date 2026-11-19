@@ -5,6 +5,9 @@ mock_provider "aws" {
   mock_data "aws_region" {
     defaults = { region = "us-east-1" }
   }
+  mock_resource "aws_cloudfront_distribution" {
+    defaults = { arn = "arn:aws:cloudfront::123456789012:distribution/MOCK", id = "MOCK", domain_name = "mock.cloudfront.net" }
+  }
   mock_data "aws_caller_identity" {
     defaults = { account_id = "123456789012" }
   }
@@ -17,8 +20,8 @@ mock_provider "aws" {
   mock_resource "aws_cloudwatch_log_group" {
     defaults = { arn = "arn:aws:logs:us-east-1:123456789012:log-group:mock" }
   }
-  mock_resource "aws_cloudfront_function" {
-    defaults = { arn = "arn:aws:cloudfront::123456789012:function/mock" }
+  mock_resource "aws_lambda_function_url" {
+    defaults = { function_url = "https://mock.lambda-url.us-east-1.on.aws/" }
   }
   mock_resource "aws_secretsmanager_secret" {
     defaults = { arn = "arn:aws:secretsmanager:us-west-2:123456789012:secret:mock" }
@@ -30,7 +33,7 @@ mock_provider "aws" {
     defaults = { api_endpoint = "https://abc123.execute-api.us-east-1.amazonaws.com", execution_arn = "arn:aws:execute-api:us-east-1:123456789012:abc123" }
   }
   mock_resource "aws_lambda_function" {
-    defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock", version = "1" }
+    defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock", qualified_arn = "arn:aws:lambda:us-east-1:123456789012:function:mock:1", version = "1" }
   }
   mock_resource "aws_lambda_alias" {
     defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock:live", invoke_arn = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:123456789012:function:mock:live/invocations" }
@@ -48,8 +51,8 @@ mock_provider "aws" {
   mock_resource "aws_cloudwatch_log_group" {
     defaults = { arn = "arn:aws:logs:us-east-1:123456789012:log-group:mock" }
   }
-  mock_resource "aws_cloudfront_function" {
-    defaults = { arn = "arn:aws:cloudfront::123456789012:function/mock" }
+  mock_resource "aws_lambda_function_url" {
+    defaults = { function_url = "https://mock.lambda-url.us-east-1.on.aws/" }
   }
   mock_resource "aws_secretsmanager_secret" {
     defaults = { arn = "arn:aws:secretsmanager:us-west-2:123456789012:secret:mock" }
@@ -61,7 +64,7 @@ mock_provider "aws" {
     defaults = { api_endpoint = "https://abc123.execute-api.us-east-1.amazonaws.com", execution_arn = "arn:aws:execute-api:us-east-1:123456789012:abc123" }
   }
   mock_resource "aws_lambda_function" {
-    defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock", version = "1" }
+    defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock", qualified_arn = "arn:aws:lambda:us-east-1:123456789012:function:mock:1", version = "1" }
   }
   mock_resource "aws_lambda_alias" {
     defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock:live", invoke_arn = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:123456789012:function:mock:live/invocations" }
@@ -79,8 +82,8 @@ mock_provider "aws" {
   mock_resource "aws_cloudwatch_log_group" {
     defaults = { arn = "arn:aws:logs:us-east-1:123456789012:log-group:mock" }
   }
-  mock_resource "aws_cloudfront_function" {
-    defaults = { arn = "arn:aws:cloudfront::123456789012:function/mock" }
+  mock_resource "aws_lambda_function_url" {
+    defaults = { function_url = "https://mock.lambda-url.us-east-1.on.aws/" }
   }
   mock_resource "aws_secretsmanager_secret" {
     defaults = { arn = "arn:aws:secretsmanager:us-west-2:123456789012:secret:mock" }
@@ -92,7 +95,7 @@ mock_provider "aws" {
     defaults = { api_endpoint = "https://abc123.execute-api.us-east-1.amazonaws.com", execution_arn = "arn:aws:execute-api:us-east-1:123456789012:abc123" }
   }
   mock_resource "aws_lambda_function" {
-    defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock", version = "1" }
+    defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock", qualified_arn = "arn:aws:lambda:us-east-1:123456789012:function:mock:1", version = "1" }
   }
   mock_resource "aws_lambda_alias" {
     defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock:live", invoke_arn = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:123456789012:function:mock:live/invocations" }
@@ -110,8 +113,8 @@ mock_provider "aws" {
   mock_resource "aws_cloudwatch_log_group" {
     defaults = { arn = "arn:aws:logs:us-east-1:123456789012:log-group:mock" }
   }
-  mock_resource "aws_cloudfront_function" {
-    defaults = { arn = "arn:aws:cloudfront::123456789012:function/mock" }
+  mock_resource "aws_lambda_function_url" {
+    defaults = { function_url = "https://mock.lambda-url.us-east-1.on.aws/" }
   }
   mock_resource "aws_secretsmanager_secret" {
     defaults = { arn = "arn:aws:secretsmanager:us-west-2:123456789012:secret:mock" }
@@ -123,7 +126,7 @@ mock_provider "aws" {
     defaults = { api_endpoint = "https://abc123.execute-api.us-east-1.amazonaws.com", execution_arn = "arn:aws:execute-api:us-east-1:123456789012:abc123" }
   }
   mock_resource "aws_lambda_function" {
-    defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock", version = "1" }
+    defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock", qualified_arn = "arn:aws:lambda:us-east-1:123456789012:function:mock:1", version = "1" }
   }
   mock_resource "aws_lambda_alias" {
     defaults = { arn = "arn:aws:lambda:us-east-1:123456789012:function:mock:live", invoke_arn = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:123456789012:function:mock:live/invocations" }
@@ -132,7 +135,15 @@ mock_provider "aws" {
     defaults = { json = "{\"Version\":\"2012-10-17\",\"Statement\":[]}" }
   }
 }
-mock_provider "random" {}
+mock_provider "http" {
+  mock_data "http" {
+    defaults = { response_body = "{\"keys\":[]}" }
+  }
+}
+
+variables {
+  jwt = { issuer = "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_mock", client_id = "mockclient" }
+}
 
 override_resource {
   target = terraform_data.image
@@ -144,9 +155,7 @@ run "plan" {
 
   # region routes-assert
   assert {
-    condition = {
-      for b in aws_cloudfront_distribution.this.ordered_cache_behavior : b.path_pattern => b.target_origin_id
-      } == {
+    condition = module.cdn.routes == {
       "/cmr/*"                        = "nasa"
       "/datasets/nisar-gcov/*"        = "nasa"
       "/datasets/smap-l4/*"           = "nasa"
@@ -164,7 +173,7 @@ run "plan" {
   # endregion routes-assert
 
   assert {
-    condition     = aws_cloudfront_distribution.this.default_cache_behavior[0].target_origin_id == "noaa"
+    condition     = module.cdn.default_origin == "noaa"
     error_message = "Default origin should be the NOAA (us-east-1) deployment"
   }
 
@@ -175,13 +184,11 @@ run "plan" {
 
   # region origin-shield-assert
   assert {
-    condition = {
-      for o in aws_cloudfront_distribution.this.origin : o.origin_id => o.origin_shield[0].origin_shield_region
-      } == {
+    condition = module.cdn.origin_shield_regions == tomap({
       nasa  = "us-west-2"
       noaa  = "us-east-1"
       ecmwf = "eu-central-1" # eu-south-1 has no Origin Shield
-    }
+    })
     error_message = "Origin Shield should be in (or nearest to) each origin's region"
   }
   # endregion origin-shield-assert
@@ -209,19 +216,19 @@ run "plan" {
   # endregion guard-assert
 
   assert {
-    condition     = alltrue([for m in [module.nasa, module.noaa, module.ecmwf] : m.snap_start == "PublishedVersions"])
-    error_message = "SnapStart should be on for every deployment by default"
+    condition     = alltrue([for m in [module.nasa, module.noaa, module.ecmwf] : m.snap_start == "None"])
+    error_message = "SnapStart should be off for every deployment by default (benchmark deployments)"
   }
 }
 
-run "snap_start_off_for_one_deployment" {
+run "snap_start_on_for_one_deployment" {
   command = plan
   variables {
-    snap_start = { nasa = true, noaa = true, ecmwf = false }
+    snap_start = { nasa = false, noaa = false, ecmwf = true }
   }
   assert {
-    condition     = module.ecmwf.snap_start == "None" && module.nasa.snap_start == "PublishedVersions" && module.noaa.snap_start == "PublishedVersions"
-    error_message = "snap_start = false should turn SnapStart off for that deployment only"
+    condition     = module.ecmwf.snap_start == "PublishedVersions" && module.nasa.snap_start == "None" && module.noaa.snap_start == "None"
+    error_message = "snap_start = true should turn SnapStart on for that deployment only"
   }
 }
 
@@ -263,18 +270,15 @@ run "origin_shield_off" {
     origin_shield = false
   }
   assert {
-    condition     = alltrue([for o in aws_cloudfront_distribution.this.origin : length(o.origin_shield) == 0])
+    condition     = length(module.cdn.origin_shield_regions) == 0
     error_message = "origin_shield = false should leave the origins without Origin Shield"
   }
 }
 
-run "cors_restricted_adds_origin_to_cache_key" {
+run "jwt_everywhere" {
   command = plan
-  variables {
-    cors_origins = ["https://example.org"]
-  }
   assert {
-    condition     = aws_cloudfront_cache_policy.titiler.parameters_in_cache_key_and_forwarded_to_origin[0].headers_config[0].header_behavior == "whitelist"
-    error_message = "Origin must be in the cache key when CORS is restricted"
+    condition = alltrue([for m in [module.nasa, module.noaa, module.ecmwf] : m.authorizer_issuer == var.jwt.issuer])
+    error_message = "Every direct endpoint needs the JWT authorizer"
   }
 }

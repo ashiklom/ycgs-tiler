@@ -40,12 +40,3 @@ resource "aws_secretsmanager_secret_version" "cds" {
   secret_string_wo_version = var.secrets_version
 }
 # endregion cds
-
-# region origin-token
-# CloudFront -> API Gateway shared secret (not a credential: it only stops
-# requests that bypass the CDN).
-resource "random_password" "origin_verify" {
-  length  = 40
-  special = false
-}
-# endregion origin-token

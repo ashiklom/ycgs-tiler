@@ -50,10 +50,10 @@ locals {
   architecture = var.image_platform == "linux/arm64" ? "arm64" : "x86_64"
 
   # region common-env
+  # CORS is answered by API Gateway (direct) and CloudFront, not the app.
   common_env = {
-    YCGS_ORIGIN_VERIFY       = random_password.origin_verify.result
-    YCGS_CORS_ORIGINS        = join(",", var.cors_origins)
-    TITILER_CMR_CORS_ORIGINS = join(",", var.cors_origins)
+    YCGS_CORS_ORIGINS        = "*"
+    TITILER_CMR_CORS_ORIGINS = "*"
   }
   # endregion common-env
 }
@@ -101,6 +101,9 @@ module "nasa" {
   architecture           = local.architecture
   memory_size            = var.lambda_memory["nasa"]
   snap_start             = var.snap_start["nasa"]
+  jwt                    = var.jwt
+  cors_origins           = var.cors_origins
+  cloudfront_distribution_arn = module.cdn.arn
   keep_versions          = var.keep_versions
   lookup_cache           = true # CMR granule searches
   reserved_concurrency   = lookup(var.reserved_concurrency, "nasa", null)
@@ -126,6 +129,9 @@ module "noaa" {
   architecture           = local.architecture
   memory_size            = var.lambda_memory["noaa"]
   snap_start             = var.snap_start["noaa"]
+  jwt                    = var.jwt
+  cors_origins           = var.cors_origins
+  cloudfront_distribution_arn = module.cdn.arn
   keep_versions          = var.keep_versions
   lookup_cache           = true # GOES scan listings
   reserved_concurrency   = lookup(var.reserved_concurrency, "noaa", null)
@@ -145,6 +151,9 @@ module "ecmwf" {
   architecture           = local.architecture
   memory_size            = var.lambda_memory["ecmwf"]
   snap_start             = var.snap_start["ecmwf"]
+  jwt                    = var.jwt
+  cors_origins           = var.cors_origins
+  cloudfront_distribution_arn = module.cdn.arn
   keep_versions          = var.keep_versions
   reserved_concurrency   = lookup(var.reserved_concurrency, "ecmwf", null)
   throttling_rate_limit  = var.throttling_rate_limit
