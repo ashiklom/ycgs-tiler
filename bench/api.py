@@ -81,7 +81,7 @@ async def main() -> None:
     rows: list[dict] = []
     for run in range(a.runs):
         for backend in a.backends.split(","):
-            if any(v.startswith("cloudfront") for v in a.variants.split(",")) and backend in T.STACKS:
+            if any(v.startswith("cloudfront") for v in a.variants.split(",")) and backend in T.STACKS and backend != "pmtiles":
                 print(f"invalidating {backend}'s CloudFront cache", flush=True)
                 T.invalidate(backend)
             for variant in a.variants.split(","):

@@ -1,0 +1,9 @@
+{
+  "name": "ycgs-tiler-browser-benchmark",
+  "private": true,
+  "description": "Playwright benchmark of the front-end's map loading per back-end (bench/browser/browser.mjs)",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.64.0"
+  }
+}

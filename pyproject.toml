@@ -6,6 +6,9 @@ requires-python = ">=3.12"
 dependencies = [
     "boto3>=1.35",
     "httpx[http2]>=0.28",
+    "obstore>=0.12.1",
+    "pillow>=13.0.0",
+    "pmtiles>=3.8.1",
     "pyyaml>=6",
 ]
 

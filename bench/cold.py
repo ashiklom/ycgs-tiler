@@ -21,7 +21,6 @@ from pathlib import Path
 
 import boto3
 import httpx
-
 from auth import Tokens, config
 from targets import STACKS
 
@@ -63,7 +62,7 @@ def init_reports(fn: str, region: str, since_ms: int) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--backend", default="ogc", choices=list(STACKS))
+    ap.add_argument("--backend", default="ogc", choices=[k for k in STACKS if k != "pmtiles"])
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--out")
     a = ap.parse_args()
