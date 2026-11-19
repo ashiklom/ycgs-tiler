@@ -9,16 +9,17 @@ mkdir -p "$D"
 AWS=(aws-sso exec -p AWSPartnerYCGS:AdministratorAccess --)
 log() { echo "== $(date +%H:%M:%S) $*"; }
 
-for run in 1 2; do
-  log "API benchmark, run $run"
-  "${AWS[@]}" uv run bench/api.py --backends dev-tiler,ogc,hybrid \
-    --variants direct,cloudfront,direct+proxy,cloudfront+proxy --products core --runs 1 --out "$D/api-run$run.json"
-  log "PMTiles API benchmark, run $run"
-  "${AWS[@]}" uv run bench/pmtiles_api.py --variants s3,cloudfront --products core --runs 1 --out "$D/pmtiles-run$run.json"
+# One back-end per aws-sso session (credentials last an hour; invalidations need them).
+for b in dev-tiler ogc hybrid; do
+  log "API benchmark: $b"
+  "${AWS[@]}" uv run bench/api.py --backends "$b" --variants direct,cloudfront,direct+proxy,cloudfront+proxy \
+    --products core --runs 1 --warmup --out "$D/api-$b.json"
 done
+log "PMTiles API benchmark"
+"${AWS[@]}" uv run bench/pmtiles_api.py --variants s3,cloudfront --products core --runs 1 --out "$D/pmtiles.json"
 
 log "browser benchmark"
-node bench/browser/browser.mjs --runs 2 \
+node bench/browser/browser.mjs --runs 1 \
   --products landsat-truecolor,3dep-hillshade,nisar-balanced,goes-lst,viirs-lst \
   --backends dev-tiler:direct,dev-tiler:cloudfront,ogc:direct,ogc:cloudfront,pmtiles:s3,pmtiles:cloudfront,hybrid:direct,hybrid:cloudfront \
   --out "$D/browser.json"

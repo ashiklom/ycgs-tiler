@@ -35,12 +35,16 @@ def build_targets(backend: str, variant: str, pids: list[str], tokens: Tokens) -
     for pid in pids:
         prod = T.P.get(pid)
         if backend == "dev-tiler":
-            if "+proxy" in variant:
+            # Only the tiler's requests go through CloudFront; outside sources are the same in both variants.
+            if "+proxy" in variant or (variant == "cloudfront" and prod.raw["native"]["type"] not in ("tiler", "zarr")):
                 continue
             t = T.native_target(prod, variant, tokens)
             if t is not None:
                 out.append(t)
         else:
+            # Proxying only changes products from outside providers.
+            if "+proxy" in variant and prod.default_provider == "tiler":
+                continue
             out.append(T.ogc_target(backend, prod, variant, tokens))
             # Products with an outside default and our tiler as an alternative: both.
             if "tiler" in prod.providers and prod.default_provider != "tiler" and "+proxy" not in variant:
@@ -74,11 +78,20 @@ async def main() -> None:
     ap.add_argument("--products", default="core", help="core | all | comma-separated ids")
     ap.add_argument("--runs", type=int, default=2)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--warmup", action="store_true",
+                    help="first one unrecorded path per deployment and variant (Lambdas scaled up and initialized)")
     a = ap.parse_args()
 
     pids = CORE if a.products == "core" else list(T.P.products()) if a.products == "all" else a.products.split(",")
     tokens = Tokens()
     rows: list[dict] = []
+    if a.warmup:
+        one_per_deployment = list({T.P.get(p).deployment: p for p in pids}.values())
+        for backend in a.backends.split(","):
+            for variant in a.variants.split(","):
+                for t in build_targets(backend, variant, one_per_deployment, tokens):
+                    print(f"warm-up {backend} {variant} {t.product.id}", flush=True)
+                    await run_target(t, tokens, -1)
     for run in range(a.runs):
         for backend in a.backends.split(","):
             if any(v.startswith("cloudfront") for v in a.variants.split(",")) and backend in T.STACKS and backend != "pmtiles":

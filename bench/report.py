@@ -47,12 +47,12 @@ API_COLS = [
 ]
 
 
-def api_section(d: Path, run: int) -> list[str]:
-    rows = load(d / f"api-run{run}.json") + [
+def api_section(d: Path) -> list[str]:
+    rows = [r for f in sorted(d.glob("api-*.json")) for r in load(f) if r.get("run", 0) >= 0] + [
         {"backend": "pmtiles", "variant": r["variant"], "product": r["product"], "provider": "pmtiles",
          "pass": r["pass"], "summary": {"path_ms": r["path_ms"], "bytes": r["bytes"], "errors": 0, "requests": r["requests"],
                                         "total_p50": None, "cache_hits": 0}}
-        for r in load(d / f"pmtiles-run{run}.json")]
+        for r in load(d / "pmtiles.json")]
     if not rows:
         return []
     # Default provider only in the main table; provider=tiler alternatives listed apart.
@@ -145,11 +145,11 @@ def main() -> None:
            "(method: [../benchmarks.md](../benchmarks.md)). Times are for the whole pan + zoom path "
            "(13 views), summed over its steps; columns are back-end and variant (1 dev tiler, 2 OGC dispatcher, "
            "3 static PMTiles, 4 hybrid; CF = through CloudFront).", ""]
-    for run in (1, 2):
-        sec = api_section(d, run)
-        if sec:
-            label = "first after a deploy: includes Lambda cold starts" if run == 1 else "Lambda warm"
-            out += [f"## API level, run {run} ({label})", ""] + sec
+    sec = api_section(d)
+    if sec:
+        out += ["## API level (Lambdas warmed up first)", "",
+                ("Empty cells: the variant is the same as another for that product (back-end 1's CloudFront variant only "
+                "changes the tiler's products; proxying only changes products from outside providers)."), ""] + sec
     b = browser_section(d)
     if b:
         out += ["## Browser (front-end, Playwright, software WebGL)", "",
