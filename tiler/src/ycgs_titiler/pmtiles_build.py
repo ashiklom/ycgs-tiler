@@ -115,8 +115,8 @@ class LandsatRenderer:
         if source == "aws":
             os.environ.setdefault("AWS_REQUEST_PAYER", "requester")
 
-    def _search(self, per: P.Period, bbox) -> list[dict[str, str]]:
-        """[{band: href}] for the day's scenes over bbox, newest first, cloud cover <= the product's filter."""
+    def _search(self, per: P.Period, bbox) -> list[dict]:
+        """[{band: href, "bbox": [...]}] for the day's scenes over bbox, newest first, cloud cover <= the filter."""
         cc = self.cfg.get("filters", {}).get("eo:cloud_cover", 100)
         dates = f"{P.iso(per.start)}/{P.iso(per.end - dt.timedelta(seconds=1))}"
         assets = self.cfg["assets"]
@@ -128,7 +128,7 @@ class LandsatRenderer:
                                ).raise_for_status().json()["features"]
             token = httpx.get("https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2", timeout=30
                               ).raise_for_status().json()["token"]
-            return [{a: f"{f['assets'][a]['href']}?{token}" for a in assets} for f in feats]
+            return [{**{a: f"{f['assets'][a]['href']}?{token}" for a in assets}, "bbox": f["bbox"]} for f in feats]
         # USGS LandsatLook STAC: surface reflectance and temperature are separate collections.
         coll = "landsat-c2l2-st" if assets == ["lwir11"] else "landsat-c2l2-sr"
         body = {"collections": [coll], "bbox": list(bbox), "datetime": dates, "limit": 500,
@@ -136,7 +136,12 @@ class LandsatRenderer:
         feats = httpx.post("https://landsatlook.usgs.gov/stac-server/search", json=body, timeout=60
                            ).raise_for_status().json()["features"]
         feats.sort(key=lambda f: f["properties"]["datetime"], reverse=True)
-        return [{a: f["assets"][a]["alternate"]["s3"]["href"] for a in assets} for f in feats]
+        return [{**{a: f["assets"][a]["alternate"]["s3"]["href"] for a in assets}, "bbox": f["bbox"]} for f in feats]
+
+    def covers(self, z: int, x: int, y: int) -> list[dict]:
+        """Scenes whose footprint box touches the tile."""
+        w, s, e, n = _tile_lonlat_box(z, x, y)
+        return [i for i in self.items if not (i["bbox"][2] < w or i["bbox"][0] > e or i["bbox"][3] < s or i["bbox"][1] > n)]
 
     def render(self, z: int, x: int, y: int, fmt: str) -> bytes | None:
         from rio_tiler.errors import EmptyMosaicError, TileOutsideBounds
@@ -151,8 +156,11 @@ class LandsatRenderer:
                     bands.append(r.tile(x, y, z, tilesize=512, indexes=1, nodata=self.cfg.get("nodata", 0)))
             return ImageData.create_from_list(bands)
 
+        items = self.covers(z, x, y)
+        if not items:
+            return None
         try:
-            img, _ = mosaic_reader(self.items, read, x, y, z, threads=0)
+            img, _ = mosaic_reader(items, read, x, y, z, threads=0)
         except (EmptyMosaicError, TileOutsideBounds):
             return None
         params = self.cfg["params"]
@@ -172,6 +180,12 @@ class LandsatRenderer:
 
 
 # endregion landsat
+
+
+def _tile_lonlat_box(z: int, x: int, y: int) -> tuple[float, float, float, float]:
+    n = 2**z
+    lat = lambda yy: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * yy / n))))
+    return x / n * 360 - 180, lat(y + 1), (x + 1) / n * 360 - 180, lat(y)
 
 
 # region dispatcher
@@ -260,6 +274,9 @@ async def build(pid: str, bbox, zooms: range, out: Path, fmt: str, when: str | N
     landsat = p.dataset == "landsat"
     if landsat:
         lr = LandsatRenderer(p, per, bbox, landsat_source)
+        before = len(tiles)
+        tiles = [t for t in tiles if lr.covers(*t)]  # tiles off the day's scenes are empty
+        skipped_off_scene = before - len(tiles)
 
         async def render(z, x, y):
             return await asyncio.to_thread(lr.render, z, x, y, fmt)
@@ -269,6 +286,9 @@ async def build(pid: str, bbox, zooms: range, out: Path, fmt: str, when: str | N
         render, name = dr.render, f"dispatcher ({dr.provider})"
     rep = Report(pid, per.key if per else None, list(bbox), [zooms.start, zooms.stop - 1], fmt, name,
                  tiles_requested=len(tiles), host={"cpus": os.cpu_count(), "region": os.environ.get("AWS_REGION")})
+    if landsat:
+        rep.host["tiles_off_scene"] = skipped_off_scene
+        rep.host["scenes"] = len(lr.items)
     t0, c0 = time.perf_counter(), _cpu_s()
     sem = asyncio.Semaphore(concurrency)
     ms = defaultdict(list)
@@ -287,7 +307,7 @@ async def build(pid: str, bbox, zooms: range, out: Path, fmt: str, when: str | N
             return t, data
 
     out.parent.mkdir(parents=True, exist_ok=True)
-    with open(out, "wb") as f:
+    with open(out, "wb") as f:  # noqa: ASYNC230 - one file, written as tiles arrive
         w = Writer(f)
         # Render with bounded concurrency, write in tile-id order (a clustered archive).
         window = concurrency * 4
@@ -300,7 +320,7 @@ async def build(pid: str, bbox, zooms: range, out: Path, fmt: str, when: str | N
                 rep.tiles_written += 1
                 rep.tiles_by_zoom[t[0]] = rep.tiles_by_zoom.get(t[0], 0) + 1
                 rep.bytes_by_zoom[t[0]] = rep.bytes_by_zoom.get(t[0], 0) + len(data)
-        e7 = lambda v: int(v * 1e7)  # noqa: E731
+        e7 = lambda v: int(v * 1e7)
         w.finalize(
             {
                 "tile_type": TileType.WEBP if fmt == "webp" else TileType.PNG,

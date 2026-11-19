@@ -215,7 +215,7 @@ class OGCMiddleware:
         crs = query.get("bbox-crs", "http://www.opengis.net/def/crs/OGC/1.3/CRS84")
         if crs.endswith("3857"):
             return tuple(bbox), width, height
-        if crs.endswith("CRS84") or crs.endswith("4326"):
+        if crs.endswith(("CRS84", "4326")):
             w, s = P.lonlat_to_3857(bbox[0], bbox[1])
             e, n = P.lonlat_to_3857(bbox[2], bbox[3])
             return (w, s, e, n), width, height
@@ -339,7 +339,7 @@ def tileset(pid: str, request: Request):
         "dataType": "map",
         "crs": "http://www.opengis.net/def/crs/EPSG/0/3857",
         "tileMatrixSetURI": "http://www.opengis.net/def/tilematrixset/OGC/1.0/WebMercatorQuad",
-        "tileMatrixSetLimits": [{"tileMatrix": str(z)} for z in range(0, max(p.max_zoom, 0) + 1)],
+        "tileMatrixSetLimits": [{"tileMatrix": str(z)} for z in range(max(p.max_zoom, 0) + 1)],
         "tileSize": P.TILE,
         "links": [{
             "rel": "item", "type": "image/png", "templated": True,

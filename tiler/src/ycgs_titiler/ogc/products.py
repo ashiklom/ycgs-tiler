@@ -19,7 +19,7 @@ import yaml
 PRODUCTS_FILE = Path(os.environ.get("YCGS_PRODUCTS_FILE", Path(__file__).with_name("products.yaml")))
 R = 20037508.342789244  # Web Mercator half-width (m)
 TILE = 512
-UTC = dt.timezone.utc
+UTC = dt.UTC
 
 
 class ProductError(Exception):
