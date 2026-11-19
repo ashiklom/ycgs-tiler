@@ -68,6 +68,7 @@ x-nisar: &nisar
 products:
   # ---------------------------------------------------------------- Landsat
   landsat-truecolor:
+    render: {type: rgb, scale: 2.75e-5, offset: -0.2, nodata: 0, channels: [{expr: "b[0]", min: 0, max: 0.3, gamma: 1.6}, {expr: "b[1]", min: 0, max: 0.3, gamma: 1.6}, {expr: "b[2]", min: 0, max: 0.3, gamma: 1.6}]}  # in the browser (back-end 1)
     <<: *landsat
     title: Landsat 8-9 true color
     native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [red, green, blue], format: npy}
@@ -79,6 +80,7 @@ products:
         params: {rescale: ["7273,18182", "7273,18182", "7273,18182"], color_formula: "gamma rgb 1.6"}
 
   landsat-cir:
+    render: {type: rgb, scale: 2.75e-5, offset: -0.2, nodata: 0, channels: [{expr: "b[2]", min: 0, max: 0.5, gamma: 1.2}, {expr: "b[0]", min: 0, max: 0.3, gamma: 1.2}, {expr: "b[1]", min: 0, max: 0.3, gamma: 1.2}]}  # in the browser (back-end 1)
     <<: *landsat
     title: Landsat 8-9 color infrared
     native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [red, green, nir08], format: npy}
@@ -89,6 +91,7 @@ products:
         params: {rescale: ["7273,25455", "7273,18182", "7273,18182"], color_formula: "gamma rgb 1.2"}
 
   landsat-veg:
+    render: {type: rgb, scale: 2.75e-5, offset: -0.2, nodata: 0, channels: [{expr: "b[2]", min: 0, max: 0.45, gamma: 1.2}, {expr: "b[1]", min: 0, max: 0.5, gamma: 1.2}, {expr: "b[0]", min: 0, max: 0.3, gamma: 1.2}]}  # in the browser (back-end 1)
     <<: *landsat
     title: Landsat 8-9 false color (vegetation)
     native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [red, nir08, swir16], format: npy}
@@ -99,6 +102,7 @@ products:
         params: {rescale: ["7273,23636", "7273,25455", "7273,18182"], color_formula: "gamma rgb 1.2"}
 
   landsat-urban:
+    render: {type: rgb, scale: 2.75e-5, offset: -0.2, nodata: 0, channels: [{expr: "b[2]", min: 0, max: 0.4, gamma: 1.2}, {expr: "b[1]", min: 0, max: 0.45, gamma: 1.2}, {expr: "b[0]", min: 0, max: 0.3, gamma: 1.2}]}  # in the browser (back-end 1)
     <<: *landsat
     title: Landsat 8-9 false color (urban)
     native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [red, swir16, swir22], format: npy}
@@ -109,6 +113,7 @@ products:
         params: {rescale: ["7273,21818", "7273,23636", "7273,18182"], color_formula: "gamma rgb 1.2"}
 
   landsat-lst:
+    render: {type: colormap, scale: 0.00341802, offset: -124.15, nodata: 0, expr: "b[0]", colormap: inferno, vmin: -10, vmax: 45}  # in the browser (back-end 1)
     <<: *landsat
     title: Landsat 8-9 land surface temperature
     native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [lwir11], format: npy}
@@ -121,6 +126,7 @@ products:
 
   # ---------------------------------------------------------------- NAIP
   naip-truecolor:
+    render: {type: identity}  # in the browser (back-end 1)
     <<: *naip
     title: NAIP true color
     native: {type: pc-mosaic, collection: naip, assets: [image], asset_bidx: "image|1,2,3", format: png}
@@ -128,6 +134,7 @@ products:
       pc: {collection: naip, query: [], assets: [image], params: {asset_bidx: "image|1,2,3"}}
 
   naip-cir:
+    render: {type: identity}  # in the browser (back-end 1)
     <<: *naip
     title: NAIP color infrared
     native: {type: pc-mosaic, collection: naip, assets: [image], asset_bidx: "image|4,1,2", format: png}
@@ -136,6 +143,7 @@ products:
 
   # ---------------------------------------------------------------- 3DEP
   3dep-elevation:
+    render: {type: colormap, nodata: -9999, expr: "b[0]", colormap: terrain_land, under: "#9ecae1", vmin: 0, vmax: 160, shade: 0.5}  # in the browser (back-end 1)
     <<: *dep
     title: USGS 3DEP elevation
     native: &dep_native
@@ -149,6 +157,7 @@ products:
         rendering_rule: {rasterFunction: ShadedRelief, rasterFunctionArguments: {Azimuth: 315, Altitude: 45, ZFactor: 1, ColorRamp: "Elevation #1"}}
 
   3dep-hillshade:
+    render: {type: colormap, nodata: -9999, expr: "b[0]", hillshade: true, colormap: gray, vmin: 0, vmax: 1}  # in the browser (back-end 1)
     <<: *dep
     title: USGS 3DEP hillshade
     native: *dep_native
@@ -159,6 +168,7 @@ products:
 
   # ---------------------------------------------------------------- CT ortho
   ct-ortho-truecolor:
+    render: {type: identity}  # in the browser (back-end 1)
     <<: *ct
     dataset: ct-ortho
     title: Connecticut orthoimagery 2023, true color
@@ -177,6 +187,7 @@ products:
         format: jpgpng
 
   ct-ortho-cir:
+    render: {type: identity}  # in the browser (back-end 1)
     <<: *ct
     dataset: ct-ortho
     title: Connecticut orthoimagery 2023, color infrared
@@ -194,6 +205,7 @@ products:
 
   # ---------------------------------------------------------------- CT lidar
   ct-lidar-elevation:
+    render: {type: colormap, nodata: -9999, scale: 0.3048006096012192, expr: "b[0]", colormap: terrain_land, under: "#9ecae1", vmin: 0, vmax: 160, shade: 0.5}  # in the browser (back-end 1)
     <<: *ct
     dataset: ct-lidar
     title: Connecticut lidar 2023 elevation (bare earth)
@@ -212,6 +224,7 @@ products:
         rendering_rule: {rasterFunction: ShadedRelief, rasterFunctionArguments: {Azimuth: 315, Altitude: 45, ZFactor: 0.3048006096, ColorRamp: "Elevation #1"}}
 
   ct-lidar-hillshade:
+    render: {type: colormap, nodata: -9999, scale: 0.3048006096012192, expr: "b[0]", hillshade: true, colormap: gray, vmin: 0, vmax: 1}  # in the browser (back-end 1)
     <<: *ct
     dataset: ct-lidar
     title: Connecticut lidar 2023 hillshade (bare earth)
@@ -225,6 +238,7 @@ products:
         rendering_rule: {rasterFunction: Hillshade, rasterFunctionArguments: {Azimuth: 315, Altitude: 45, ZFactor: 0.3048006096}}
 
   ct-lidar-surface:
+    render: {type: colormap, nodata: -9999, scale: 0.3048006096012192, expr: "b[0]", colormap: terrain_land, under: "#9ecae1", vmin: 0, vmax: 160, shade: 0.5}  # in the browser (back-end 1)
     <<: *ct
     dataset: ct-lidar
     title: Connecticut lidar 2023 surface elevation
@@ -241,6 +255,7 @@ products:
 
   # ---------------------------------------------------------------- NISAR
   nisar-balanced:
+    render: {type: rgb, channels: [{expr: "10*Math.log10(b[0])", min: -20, max: 0}, {expr: "10*Math.log10(b[1])", min: -30, max: 5}, {expr: "10*Math.log10(b[0]/b[1])", min: 2, max: 18}]}  # in the browser (back-end 1)
     <<: *nisar
     title: NISAR L-band SAR, balanced dual-pol
     native: &nisar_native
@@ -251,6 +266,7 @@ products:
       tiler: {preset: nisar-gcov, render: balanced}
 
   nisar-vegetation:
+    render: {type: rgb, channels: [{expr: "10*Math.log10(b[1])", min: -30, max: 5}, {expr: "10*Math.log10(b[0])", min: -20, max: 0}, {expr: "10*Math.log10(b[0]/b[1])", min: 2, max: 18}]}  # in the browser (back-end 1)
     <<: *nisar
     title: NISAR L-band SAR, vegetation emphasis
     native: *nisar_native
@@ -258,6 +274,7 @@ products:
       tiler: {preset: nisar-gcov, render: vegetation}
 
   nisar-urban:
+    render: {type: rgb, channels: [{expr: "10*Math.log10(b[0]/b[1])", min: 2, max: 18}, {expr: "10*Math.log10(b[0])", min: -20, max: 0}, {expr: "10*Math.log10(b[1])", min: -30, max: 5}]}  # in the browser (back-end 1)
     <<: *nisar
     title: NISAR L-band SAR, urban emphasis
     native: *nisar_native
@@ -265,6 +282,7 @@ products:
       tiler: {preset: nisar-gcov, render: urban}
 
   nisar-water:
+    render: {type: rgb, channels: [{expr: "10*Math.log10(b[1])", min: -30, max: 5}, {expr: "10*Math.log10(b[0]/b[1])", min: 2, max: 18}, {expr: "10*Math.log10(b[0])", min: -20, max: 0}]}  # in the browser (back-end 1)
     <<: *nisar
     title: NISAR L-band SAR, water emphasis
     native: *nisar_native
@@ -272,6 +290,7 @@ products:
       tiler: {preset: nisar-gcov, render: water}
 
   nisar-hh:
+    render: {type: colormap, expr: "10*Math.log10(b[0])", colormap: gray, vmin: -20, vmax: 0}  # in the browser (back-end 1)
     <<: *nisar
     title: NISAR L-band SAR, HH backscatter
     native: *nisar_native
@@ -279,6 +298,7 @@ products:
       tiler: {preset: nisar-gcov, render: hh, params: {colormap_name: greys_r}}
 
   nisar-hv:
+    render: {type: colormap, expr: "10*Math.log10(b[1])", colormap: gray, vmin: -30, vmax: 5}  # in the browser (back-end 1)
     <<: *nisar
     title: NISAR L-band SAR, HV backscatter
     native: *nisar_native
@@ -287,6 +307,7 @@ products:
 
   # ---------------------------------------------------------------- tiler-rendered science
   smap-rootzone:
+    render: {type: colormap, expr: "b[0]", colormap: ylgnbu, vmin: 0.15, vmax: 0.30}  # in the browser (back-end 1)
     dataset: smap
     deployment: nasa
     title: SMAP L4 root-zone soil moisture
@@ -300,6 +321,7 @@ products:
       tiler: {preset: smap-l4, render: rootzone, params: {rescale: "0.15,0.30"}}
 
   chirps-precip:
+    render: {type: colormap, expr: "b[0]", colormap: ylgnbu, vmin: 0, vmax: 60}  # in the browser (back-end 1)
     dataset: chirps
     deployment: noaa
     title: CHIRPS v3 daily precipitation
@@ -312,6 +334,7 @@ products:
       tiler: {preset: chirps-daily, render: precip}
 
   viirs-lst:
+    render: {type: colormap, expr: "b[0] - 273.15", colormap: inferno, vmin: 20, vmax: 45}  # in the browser (back-end 1)
     dataset: viirs
     deployment: nasa
     title: VIIRS land surface temperature (daily, day overpass)
@@ -325,6 +348,7 @@ products:
       tiler: {preset: viirs-lst-daily, render: celsius}
 
   goes-lst:
+    render: {type: colormap, expr: "b[1] <= 1 ? b[0] - 273.15 : NaN", colormap: inferno, vmin: 20, vmax: 45}  # in the browser (back-end 1)
     dataset: goes
     deployment: noaa
     title: GOES-19 ABI land surface temperature
@@ -337,6 +361,7 @@ products:
       tiler: {preset: goes19-lst, render: celsius}
 
   viirs-nightlights:
+    render: {type: colormap, expr: "b[0]", colormap: magma, vmin: 0.5, vmax: 200, log: true}  # in the browser (back-end 1)
     dataset: viirs
     deployment: nasa
     title: VIIRS Black Marble night lights (yearly)
@@ -349,6 +374,7 @@ products:
       tiler: {preset: viirs-blackmarble, render: radiance, params: {rescale: "-0.30103,2.30103"}}
 
   era5-t2m:
+    render: {type: colormap, expr: "b[0] - 273.15", colormap: rdylbu_r, vmin: -20, vmax: 40}  # in the browser (back-end 1)
     dataset: era5
     deployment: ecmwf
     title: ERA5-Land 2 m air temperature
