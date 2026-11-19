@@ -32,3 +32,5 @@ pmtiles/out/
 .build/
 terraform/modules/*/.terraform.lock.hcl
 !terraform/modules/titiler/.terraform.lock.hcl
+frontend/dev-tokens.json
+frontend/vendor-src/node_modules/
