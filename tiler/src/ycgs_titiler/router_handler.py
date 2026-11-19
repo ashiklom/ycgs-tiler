@@ -84,7 +84,7 @@ async def invoke_tiler(scope: Scope, receive: Receive, send: Send) -> None:
     try:
         r = await anyio.to_thread.run_sync(lambda: _client().invoke(FunctionName=TILER, Payload=payload))
         out = json.loads(r["Payload"].read())
-    except Exception as e:  # noqa: BLE001 - reported to the client
+    except Exception as e:
         logger.warning("tiler invoke failed", exc_info=True)
         await R._error(send, 502, f"tiler: {type(e).__name__}")
         return

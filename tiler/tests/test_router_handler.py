@@ -15,7 +15,7 @@ class FakeLambda:
     def __init__(self):
         self.events = []
 
-    def invoke(self, FunctionName, Payload):  # noqa: N803 - boto3's names
+    def invoke(self, FunctionName, Payload):
         ev = json.loads(Payload)
         self.events.append((FunctionName, ev))
         out = {"statusCode": 200, "headers": {"content-type": "image/png", "x-ycgs-provider": "tiler"},

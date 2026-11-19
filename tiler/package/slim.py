@@ -17,10 +17,10 @@ import compileall
 import io
 import os
 import py_compile
-import tarfile
 import re
 import shutil
 import sys
+import tarfile
 import zipfile
 from pathlib import Path
 

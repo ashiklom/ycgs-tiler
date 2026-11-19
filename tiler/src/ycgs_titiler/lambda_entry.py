@@ -33,7 +33,7 @@ _unpacked = _unpack() if os.path.exists(_DEPS) else False
 sys.path.insert(0, _TARGET)
 _t1 = time.perf_counter()
 
-from ycgs_titiler.handler import handler  # noqa: E402, F401
+from ycgs_titiler.handler import handler  # noqa: F401
 
 print(json.dumps({"ycgs_init": {"unpack_s": round(_t1 - _t0, 3), "unpacked": _unpacked,
                                 "import_s": round(time.perf_counter() - _t1, 3)}}), flush=True)
