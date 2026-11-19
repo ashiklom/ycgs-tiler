@@ -27,3 +27,6 @@ pmtiles/out/
 
 .DS_Store
 .env
+
+# Generated deployment packages (Lambda@Edge, guard)
+.build/
