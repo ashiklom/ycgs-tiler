@@ -51,10 +51,22 @@ locals {
 
   # region common-env
   # CORS is answered by API Gateway (direct) and CloudFront, not the app.
-  common_env = {
+  common_env = merge({
     YCGS_CORS_ORIGINS        = "*"
     TITILER_CMR_CORS_ORIGINS = "*"
+    }, var.ogc ? {
+    YCGS_UPSTREAM_MODE = var.upstream_mode
+  } : {})
+
+  # Per deployment: its name (the dispatcher serves tiler-rendered products
+  # only where their data is), features, and the hybrid's PMTiles index.
+  deployment_env = {
+    for d in ["nasa", "noaa", "ecmwf"] : d => merge(
+      { YCGS_DEPLOYMENT = d },
+      contains(keys(var.pmtiles), d) ? { YCGS_PMTILES_INDEX = "s3://${var.pmtiles[d].bucket}/${var.pmtiles[d].index}" } : {},
+    )
   }
+  features = { for d in ["nasa", "noaa", "ecmwf"] : d => join(",", compact([d == "nasa" ? "cmr" : "", var.ogc ? "ogc" : ""])) }
   # endregion common-env
 }
 
@@ -110,8 +122,9 @@ module "nasa" {
   throttling_rate_limit  = var.throttling_rate_limit
   throttling_burst_limit = var.throttling_burst_limit
   secret_arns            = [aws_secretsmanager_secret.earthdata.arn]
-  environment = merge(local.common_env, {
-    YCGS_FEATURES                          = "cmr"
+  read_buckets           = contains(keys(var.pmtiles), "nasa") ? [var.pmtiles["nasa"].bucket] : []
+  environment = merge(local.common_env, local.deployment_env["nasa"], {
+    YCGS_FEATURES                          = local.features["nasa"]
     TITILER_CMR_EARTHDATA_S3_DIRECT_ACCESS = "TRUE"
     # A new secret version publishes a new Lambda version, which re-reads it.
     YCGS_SECRET_VERSION = aws_secretsmanager_secret_version.earthdata.version_id
@@ -137,7 +150,8 @@ module "noaa" {
   reserved_concurrency   = lookup(var.reserved_concurrency, "noaa", null)
   throttling_rate_limit  = var.throttling_rate_limit
   throttling_burst_limit = var.throttling_burst_limit
-  environment            = local.common_env
+  read_buckets           = contains(keys(var.pmtiles), "noaa") ? [var.pmtiles["noaa"].bucket] : []
+  environment            = merge(local.common_env, local.deployment_env["noaa"], { YCGS_FEATURES = local.features["noaa"] })
 }
 # endregion noaa
 
@@ -159,7 +173,9 @@ module "ecmwf" {
   throttling_rate_limit  = var.throttling_rate_limit
   throttling_burst_limit = var.throttling_burst_limit
   secret_arns            = [aws_secretsmanager_secret.cds.arn]
-  environment = merge(local.common_env, {
+  read_buckets           = contains(keys(var.pmtiles), "ecmwf") ? [var.pmtiles["ecmwf"].bucket] : []
+  environment = merge(local.common_env, local.deployment_env["ecmwf"], {
+    YCGS_FEATURES       = local.features["ecmwf"]
     YCGS_SECRET_VERSION = aws_secretsmanager_secret_version.cds.version_id
   })
 }

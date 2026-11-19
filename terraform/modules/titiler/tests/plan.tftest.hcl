@@ -282,3 +282,20 @@ run "jwt_everywhere" {
     error_message = "Every direct endpoint needs the JWT authorizer"
   }
 }
+
+run "ogc_routes_by_dataset_region" {
+  command = plan
+  variables {
+    ogc = true
+  }
+  assert {
+    condition = (
+      module.cdn.routes["/xyz/nisar-*"] == "nasa"
+      && module.cdn.routes["/collections/viirs-*"] == "nasa"
+      && module.cdn.routes["/xyz/era5-*"] == "ecmwf"
+      && !contains(keys(module.cdn.routes), "/xyz/landsat-*")
+      && length(module.cdn.routes) <= 25
+    )
+    error_message = "OGC collections must be routed to their dataset's deployment (noaa is the default origin)"
+  }
+}

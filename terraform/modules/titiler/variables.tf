@@ -198,3 +198,30 @@ variable "guard_budget_filters" {
   default     = { Service = ["Amazon CloudFront", "AWS Lambda", "Amazon API Gateway", "Amazon DynamoDB"] }
 }
 # endregion guard-variables
+
+# region ogc-variables
+variable "ogc" {
+  type        = bool
+  description = "Add the OGC API dispatcher (/collections, /xyz; tiler/src/ycgs_titiler/ogc): YCGS_FEATURES ogc, and CloudFront routes sending each dataset's collections to its deployment"
+  default     = false
+}
+
+variable "upstream_mode" {
+  type        = string
+  description = "Dispatcher default for outside providers: redirect (302 to the provider) or proxy (fetched and returned); ?upstream= overrides per request"
+  default     = "redirect"
+  validation {
+    condition     = contains(["redirect", "proxy"], var.upstream_mode)
+    error_message = "upstream_mode must be redirect or proxy."
+  }
+}
+
+variable "pmtiles" {
+  type = map(object({
+    bucket = string
+    index  = string # key of index.json in the bucket
+  }))
+  description = "Hybrid dispatcher: per deployment, the PMTiles bucket (in its region) and index it serves tiles from before rendering; empty: none"
+  default     = {}
+}
+# endregion ogc-variables

@@ -1,0 +1,364 @@
+# Products of the tiler benchmarks: every remote product in the Bowerbird
+# viewer (multi-resolution-new-haven), without the pre-extracted New Haven
+# COGs, basemaps and Planet. One entry per product (a collection in the OGC
+# API dispatcher), with:
+#
+#   deployment  regional deployment that serves it: next to its data for
+#               tiler-rendered products (nasa us-west-2, noaa us-east-1,
+#               ecmwf eu-central-1); noaa for outside providers only
+#   min_zoom / max_zoom  512-pixel Web Mercator tile zooms Bowerbird draws
+#               (above max_zoom it over-zooms)
+#   time        step (year | day | hour | time | null), the representative
+#               time the benchmarks use (data over New Haven), and how the
+#               tiler preset takes it (interval | instant)
+#   native      how Bowerbird itself loads it (back-end 1): raw values,
+#               colored in the browser
+#   providers   server-side renderers, in order of preference: the first is
+#               the dispatcher's default, ?provider=<name> picks another
+#
+# Values come from multi-resolution-new-haven's scripts/*/website-layers.py,
+# website/js/tiles.js and tiler/src/ycgs_titiler/datasets.yaml (c063ccf).
+# Server-side styles match Bowerbird's where the provider allows; differences
+# are listed in docs/ogc-dispatcher.md.
+
+pc_api: https://planetarycomputer.microsoft.com/api/data/v1
+gibs_wms: https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi
+
+x-landsat: &landsat
+  dataset: landsat
+  deployment: noaa
+  min_zoom: 7
+  max_zoom: 11
+  bounds: null
+  time: {step: day, default: "2024-08-27"}
+  pc_base: &landsat_pc
+    collection: landsat-c2-l2
+    query: [{op: in, args: [{property: platform}, [landsat-8, landsat-9]]}]
+    filters: {"eo:cloud_cover": 20}
+    nodata: 0
+
+x-naip: &naip
+  dataset: naip
+  deployment: noaa
+  min_zoom: 11
+  max_zoom: 18
+  bounds: [-125.0, 24.4, -66.9, 49.5]
+  time: {step: year, default: "2023"}
+
+x-3dep: &dep
+  dataset: 3dep
+  deployment: noaa
+  min_zoom: 10
+  max_zoom: 16
+  bounds: [-125.0, 24.4, -66.9, 49.5]
+  time: {step: null, default: null}
+
+x-ct: &ct
+  deployment: noaa
+  bounds: [-73.73, 40.95, -71.78, 42.06]
+
+x-nisar: &nisar
+  dataset: nisar
+  deployment: nasa
+  min_zoom: 9
+  max_zoom: 13
+  bounds: null
+  time: {step: day, default: "2026-07-17", tiler: interval}
+
+products:
+  # ---------------------------------------------------------------- Landsat
+  landsat-truecolor:
+    <<: *landsat
+    title: Landsat 8-9 true color
+    native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [red, green, blue], format: npy}
+    providers:
+      pc:
+        <<: *landsat_pc
+        assets: [red, green, blue]
+        # reflectance 0-0.3 = DN (r + 0.2) / 2.75e-5
+        params: {rescale: ["7273,18182", "7273,18182", "7273,18182"], color_formula: "gamma rgb 1.6"}
+
+  landsat-cir:
+    <<: *landsat
+    title: Landsat 8-9 color infrared
+    native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [red, green, nir08], format: npy}
+    providers:
+      pc:
+        <<: *landsat_pc
+        assets: [nir08, red, green]
+        params: {rescale: ["7273,25455", "7273,18182", "7273,18182"], color_formula: "gamma rgb 1.2"}
+
+  landsat-veg:
+    <<: *landsat
+    title: Landsat 8-9 false color (vegetation)
+    native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [red, nir08, swir16], format: npy}
+    providers:
+      pc:
+        <<: *landsat_pc
+        assets: [swir16, nir08, red]
+        params: {rescale: ["7273,23636", "7273,25455", "7273,18182"], color_formula: "gamma rgb 1.2"}
+
+  landsat-urban:
+    <<: *landsat
+    title: Landsat 8-9 false color (urban)
+    native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [red, swir16, swir22], format: npy}
+    providers:
+      pc:
+        <<: *landsat_pc
+        assets: [swir22, swir16, red]
+        params: {rescale: ["7273,21818", "7273,23636", "7273,18182"], color_formula: "gamma rgb 1.2"}
+
+  landsat-lst:
+    <<: *landsat
+    title: Landsat 8-9 land surface temperature
+    native: {type: pc-mosaic, collection: landsat-c2-l2, assets: [lwir11], format: npy}
+    providers:
+      pc:
+        <<: *landsat_pc
+        assets: [lwir11]
+        # -10..45 C = DN (T + 124.15) / 0.00341802
+        params: {rescale: ["33397,49488"], colormap_name: inferno}
+
+  # ---------------------------------------------------------------- NAIP
+  naip-truecolor:
+    <<: *naip
+    title: NAIP true color
+    native: {type: pc-mosaic, collection: naip, assets: [image], asset_bidx: "image|1,2,3", format: png}
+    providers:
+      pc: {collection: naip, query: [], assets: [image], params: {asset_bidx: "image|1,2,3"}}
+
+  naip-cir:
+    <<: *naip
+    title: NAIP color infrared
+    native: {type: pc-mosaic, collection: naip, assets: [image], asset_bidx: "image|4,1,2", format: png}
+    providers:
+      pc: {collection: naip, query: [], assets: [image], params: {asset_bidx: "image|4,1,2"}}
+
+  # ---------------------------------------------------------------- 3DEP
+  3dep-elevation:
+    <<: *dep
+    title: USGS 3DEP elevation
+    native: &dep_native
+      type: arcgis
+      url: https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer
+      raw: true
+      params: {format: tiff, pixelType: F32, renderingRule: '{"rasterFunction":"None"}', noData: "-9999", interpolation: RSP_BilinearInterpolation}
+    providers:
+      esri:
+        url: https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer
+        rendering_rule: {rasterFunction: ShadedRelief, rasterFunctionArguments: {Azimuth: 315, Altitude: 45, ZFactor: 1, ColorRamp: "Elevation #1"}}
+
+  3dep-hillshade:
+    <<: *dep
+    title: USGS 3DEP hillshade
+    native: *dep_native
+    providers:
+      esri:
+        url: https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer
+        rendering_rule: {rasterFunction: Hillshade, rasterFunctionArguments: {Azimuth: 315, Altitude: 45, ZFactor: 1}}
+
+  # ---------------------------------------------------------------- CT ortho
+  ct-ortho-truecolor:
+    <<: *ct
+    dataset: ct-ortho
+    title: Connecticut orthoimagery 2023, true color
+    min_zoom: 12
+    max_zoom: 20
+    time: {step: year, default: "2023"}
+    native: &ortho_native
+      type: arcgis
+      url: https://cteco.uconn.edu/ctraster/rest/services/images/Ortho_2023/ImageServer
+      raw: false
+      params: {format: jpgpng, bandIds: "0,1,2"}
+    providers:
+      esri:
+        url: https://cteco.uconn.edu/ctraster/rest/services/images/Ortho_2023/ImageServer
+        params: {bandIds: "0,1,2"}
+        format: jpgpng
+
+  ct-ortho-cir:
+    <<: *ct
+    dataset: ct-ortho
+    title: Connecticut orthoimagery 2023, color infrared
+    min_zoom: 12
+    max_zoom: 20
+    time: {step: year, default: "2023"}
+    native:
+      <<: *ortho_native
+      params: {format: jpgpng, bandIds: "3,0,1"}
+    providers:
+      esri:
+        url: https://cteco.uconn.edu/ctraster/rest/services/images/Ortho_2023/ImageServer
+        params: {bandIds: "3,0,1"}
+        format: jpgpng
+
+  # ---------------------------------------------------------------- CT lidar
+  ct-lidar-elevation:
+    <<: *ct
+    dataset: ct-lidar
+    title: Connecticut lidar 2023 elevation (bare earth)
+    min_zoom: 12
+    max_zoom: 17
+    time: {step: year, default: "2023"}
+    native: &ctl_native
+      type: arcgis
+      url: https://cteco.uconn.edu/ctraster/rest/services/elevation/Statewide2023/ImageServer
+      raw: true
+      params: {format: tiff, pixelType: F32, renderingRule: '{"rasterFunction":"None"}', noData: "-9999", interpolation: RSP_BilinearInterpolation}
+    providers:
+      esri:
+        url: https://cteco.uconn.edu/ctraster/rest/services/elevation/Statewide2023/ImageServer
+        # values in US survey feet over metre pixels
+        rendering_rule: {rasterFunction: ShadedRelief, rasterFunctionArguments: {Azimuth: 315, Altitude: 45, ZFactor: 0.3048006096, ColorRamp: "Elevation #1"}}
+
+  ct-lidar-hillshade:
+    <<: *ct
+    dataset: ct-lidar
+    title: Connecticut lidar 2023 hillshade (bare earth)
+    min_zoom: 12
+    max_zoom: 17
+    time: {step: year, default: "2023"}
+    native: *ctl_native
+    providers:
+      esri:
+        url: https://cteco.uconn.edu/ctraster/rest/services/elevation/Statewide2023/ImageServer
+        rendering_rule: {rasterFunction: Hillshade, rasterFunctionArguments: {Azimuth: 315, Altitude: 45, ZFactor: 0.3048006096}}
+
+  ct-lidar-surface:
+    <<: *ct
+    dataset: ct-lidar
+    title: Connecticut lidar 2023 surface elevation
+    min_zoom: 12
+    max_zoom: 16
+    time: {step: year, default: "2023"}
+    native:
+      <<: *ctl_native
+      url: https://cteco.uconn.edu/ctraster/rest/services/elevation/MaxSurfaceHeight_2023/ImageServer
+    providers:
+      esri:
+        url: https://cteco.uconn.edu/ctraster/rest/services/elevation/MaxSurfaceHeight_2023/ImageServer
+        rendering_rule: {rasterFunction: ShadedRelief, rasterFunctionArguments: {Azimuth: 315, Altitude: 45, ZFactor: 0.3048006096, ColorRamp: "Elevation #1"}}
+
+  # ---------------------------------------------------------------- NISAR
+  nisar-balanced:
+    <<: *nisar
+    title: NISAR L-band SAR, balanced dual-pol
+    native: &nisar_native
+      type: titiler-cmr
+      url: https://openveda.cloud/api/titiler-cmr
+      params: {collection_concept_id: C2854338529-ASF, variables: [HHHH, HVHV], group: /science/LSAR/GCOV/grids/frequencyA, tilesize: "512", reproject: nearest, pixel_selection: first}
+    providers:
+      tiler: {preset: nisar-gcov, render: balanced}
+
+  nisar-vegetation:
+    <<: *nisar
+    title: NISAR L-band SAR, vegetation emphasis
+    native: *nisar_native
+    providers:
+      tiler: {preset: nisar-gcov, render: vegetation}
+
+  nisar-urban:
+    <<: *nisar
+    title: NISAR L-band SAR, urban emphasis
+    native: *nisar_native
+    providers:
+      tiler: {preset: nisar-gcov, render: urban}
+
+  nisar-water:
+    <<: *nisar
+    title: NISAR L-band SAR, water emphasis
+    native: *nisar_native
+    providers:
+      tiler: {preset: nisar-gcov, render: water}
+
+  nisar-hh:
+    <<: *nisar
+    title: NISAR L-band SAR, HH backscatter
+    native: *nisar_native
+    providers:
+      tiler: {preset: nisar-gcov, render: hh, params: {colormap_name: greys_r}}
+
+  nisar-hv:
+    <<: *nisar
+    title: NISAR L-band SAR, HV backscatter
+    native: *nisar_native
+    providers:
+      tiler: {preset: nisar-gcov, render: hv, params: {colormap_name: greys_r}}
+
+  # ---------------------------------------------------------------- tiler-rendered science
+  smap-rootzone:
+    dataset: smap
+    deployment: nasa
+    title: SMAP L4 root-zone soil moisture
+    min_zoom: 1
+    max_zoom: 3
+    bounds: null
+    time: {step: time, default: "2026-07-30T16:30:00Z", tiler: instant}
+    native: {type: tiler, preset: smap-l4, render: raw}
+    providers:
+      gibs: {layer: SMAP_L4_Analyzed_Root_Zone_Soil_Moisture, time_format: "%Y-%m-%d"}
+      tiler: {preset: smap-l4, render: rootzone, params: {rescale: "0.15,0.30"}}
+
+  chirps-precip:
+    dataset: chirps
+    deployment: noaa
+    title: CHIRPS v3 daily precipitation
+    min_zoom: 1
+    max_zoom: 4
+    bounds: [-180.0, -60.0, 180.0, 60.0]
+    time: {step: day, default: "2026-07-29", tiler: instant}
+    native: {type: tiler, preset: chirps-daily, render: raw}
+    providers:
+      tiler: {preset: chirps-daily, render: precip}
+
+  viirs-lst:
+    dataset: viirs
+    deployment: nasa
+    title: VIIRS land surface temperature (daily, day overpass)
+    min_zoom: 4
+    max_zoom: 6
+    bounds: null
+    time: {step: day, default: "2026-06-03", tiler: interval}
+    native: {type: tiler, preset: viirs-lst-daily, render: raw}
+    providers:
+      gibs: {layer: VIIRS_SNPP_L3_Land_Surface_Temp_Daily_Day, time_format: "%Y-%m-%d"}
+      tiler: {preset: viirs-lst-daily, render: celsius}
+
+  goes-lst:
+    dataset: goes
+    deployment: noaa
+    title: GOES-19 ABI land surface temperature
+    min_zoom: 4
+    max_zoom: 5
+    bounds: [-135.0, 15.0, -60.0, 55.0]
+    time: {step: hour, default: "2026-06-03T18:00:00Z", tiler: instant}
+    native: {type: tiler, preset: goes19-lst, render: raw}
+    providers:
+      tiler: {preset: goes19-lst, render: celsius}
+
+  viirs-nightlights:
+    dataset: viirs
+    deployment: nasa
+    title: VIIRS Black Marble night lights (yearly)
+    min_zoom: 6
+    max_zoom: 8
+    bounds: null
+    time: {step: year, default: "2025", tiler: interval}
+    native: {type: tiler, preset: viirs-blackmarble, render: raw}
+    providers:
+      tiler: {preset: viirs-blackmarble, render: radiance, params: {rescale: "-0.30103,2.30103"}}
+
+  era5-t2m:
+    dataset: era5
+    deployment: ecmwf
+    title: ERA5-Land 2 m air temperature
+    min_zoom: 1
+    max_zoom: 6
+    bounds: null
+    time: {step: hour, default: "2026-07-20T17:00:00Z", tiler: instant}
+    native:
+      type: zarr
+      url: https://arco.datastores.ecmwf.int/cadl-arco-time-007/arco/reanalysis_era5_land/sfc-2m-temperature/timeChunked.zarr
+      variable: t2m
+    providers:
+      tiler: {preset: era5-land-t2m, render: celsius, params: {rescale: "-20,40"}}

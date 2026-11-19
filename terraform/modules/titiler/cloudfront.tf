@@ -15,9 +15,18 @@ locals {
     ecmwf = { domain = module.ecmwf.function_url_domain, region = module.ecmwf.region }
   }
 
+  # OGC dispatcher: collections are named <dataset>-<product>; datasets
+  # rendered outside noaa (the default origin) get routes to their deployment.
+  ogc_products = yamldecode(file("${local.app_dir}/src/ycgs_titiler/ogc/products.yaml")).products
+  ogc_datasets = var.ogc ? { for id, p in local.ogc_products : p.dataset => p.deployment... if p.deployment != "noaa" } : {}
+
   routes = concat(
     [{ path = "/cmr/*", origin = "nasa" }],
     [for id, ds in local.catalog.datasets : { path = "/datasets/${id}/*", origin = ds.deployment }],
+    flatten([for ds, deps in local.ogc_datasets : [
+      { path = "/collections/${ds}-*", origin = deps[0] },
+      { path = "/xyz/${ds}-*", origin = deps[0] },
+    ]]),
   )
 }
 # endregion routes

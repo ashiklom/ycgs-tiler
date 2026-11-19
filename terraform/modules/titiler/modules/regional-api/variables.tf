@@ -111,3 +111,9 @@ variable "lookup_prune_schedule" {
   description = "EventBridge Scheduler expression of the lookup cache's prune job (UTC)"
   default     = "cron(0 7 ? * MON *)"
 }
+
+variable "read_buckets" {
+  type        = list(string)
+  description = "S3 buckets the function may read (hybrid dispatcher: PMTiles)"
+  default     = []
+}

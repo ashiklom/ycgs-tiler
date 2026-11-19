@@ -49,6 +49,15 @@ data "aws_iam_policy_document" "lambda" {
   }
 
   dynamic "statement" {
+    for_each = length(var.read_buckets) > 0 ? [1] : []
+    content {
+      sid       = "ReadBuckets"
+      actions   = ["s3:GetObject"]
+      resources = [for b in var.read_buckets : "arn:aws:s3:::${b}/*"]
+    }
+  }
+
+  dynamic "statement" {
     for_each = var.lookup_cache ? [1] : []
     content {
       sid       = "LookupCache"

@@ -133,6 +133,19 @@ def create_app() -> FastAPI:
                 ),
             )
 
+    ogc = "ogc" in settings.feature_set
+    if ogc:
+        from fastapi.responses import JSONResponse
+
+        from .ogc import products as ogc_products
+        from .ogc.router import router as ogc_router
+
+        app.include_router(ogc_router)
+
+        @app.exception_handler(ogc_products.ProductError)
+        async def product_error(request, exc: ogc_products.ProductError):
+            return JSONResponse({"detail": exc.detail}, status_code=exc.status, headers={"cache-control": "no-store"})
+
     @app.get("/healthz", tags=["Health"])
     def healthz():
         return {"ok": True, "region": os.environ.get("AWS_REGION"), "features": sorted(settings.feature_set)}
@@ -147,17 +160,28 @@ def create_app() -> FastAPI:
                 "xarray": "/xarray",
                 "cog": "/cog",
                 "cmr": "/cmr/api.html",
+                **({"collections": "/collections", "conformance": "/conformance"} if ogc else {}),
             },
         }
 
     # endregion create-app
 
     # region middleware-order
-    # Last added = outermost: Edge -> CORS -> Preset -> CacheControl -> routes.
+    # Last added = outermost: Edge -> CORS -> [OGC] -> Preset -> CacheControl -> routes.
     # Preset sits inside CORS so its own error responses get CORS headers too,
     # and outside CacheControl so its Cache-Control wins.
     app.add_middleware(CacheControlMiddleware, cachecontrol="public, max-age=3600", exclude_path={r"/healthz"})
     app.add_middleware(PresetMiddleware)
+    if ogc:
+        # Outside Preset: tiler-rendered OGC requests become preset requests.
+        from .ogc.router import OGCMiddleware
+
+        hybrid = None
+        if settings.pmtiles_index:
+            from .ogc.hybrid import PMTilesSource
+
+            hybrid = PMTilesSource(settings.pmtiles_index)
+        app.add_middleware(OGCMiddleware, hybrid=hybrid)
     app.add_middleware(
         CORSMiddleware, allow_origins=[o.strip() for o in settings.cors_origins.split(",")], allow_methods=["GET"]
     )
