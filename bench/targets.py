@@ -32,9 +32,8 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tiler" / "src"))
-from ycgs_titiler.ogc import products as P  # noqa: E402  (only needs PyYAML)
-
-from auth import Tokens, config  # noqa: E402
+from auth import Tokens, config
+from ycgs_titiler.ogc import products as P
 
 STACKS = {"dev-tiler": "02-dev-tiler", "ogc": "03-ogc", "hybrid": "05-hybrid"}
 

@@ -58,7 +58,7 @@ def tiles_in_view(v: View) -> list[tuple[int, int, int]]:
 
 def views(top: int = 12, floor: int = 0) -> list[View]:
     lon, lat = CENTER
-    zf = lambda z: max(z, floor, 0)  # noqa: E731
+    zf = lambda z: max(z, floor, 0)
     out = [View("load", lon, lat, zf(top - 4))]
     out += [View(f"zoom-in-{i}", lon, lat, zf(top - 4 + i)) for i in range(1, 5)]
     x, y = world_px(lon, lat, top)

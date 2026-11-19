@@ -12,11 +12,10 @@ from __future__ import annotations
 import asyncio
 import statistics
 import time
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
-from typing import Callable
 
 import httpx
-
 from path import Step
 
 CONCURRENCY = 8
