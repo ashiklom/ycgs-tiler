@@ -33,6 +33,7 @@ import io
 import json
 import math
 import os
+import re
 import resource
 import sys
 import time
@@ -358,7 +359,8 @@ def write_index(bucket: str, prefix: str) -> dict:
     entries: dict[str, list] = defaultdict(list)
     for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefix):
         for obj in page.get("Contents", []):
-            if not obj["Key"].endswith(".pmtiles"):
+            # The benchmark samples only (<product>/<time step>.webp.pmtiles), not other builds or formats.
+            if not re.search(r"/(\d{8}T\d{4}|static)\.webp\.pmtiles$", obj["Key"]):
                 continue
             head = s3.get_object(Bucket=bucket, Key=obj["Key"], Range="bytes=0-16383")["Body"].read()
             h = deserialize_header(head[:127])
