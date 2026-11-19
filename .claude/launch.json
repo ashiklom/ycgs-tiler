@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "caddy",
+      "runtimeArgs": ["file-server", "--root", "frontend", "--listen", "localhost:8090"],
+      "port": 8090
+    }
+  ]
+}
