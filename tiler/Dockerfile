@@ -36,6 +36,29 @@ FROM app AS batch
 ENV PYTHONPATH=/var/task
 ENTRYPOINT ["python3", "-m", "ycgs_titiler.pmtiles_build"]
 
+# region zip
+# Zip packages for Lambda's managed Python runtime (no container image), built
+# on the same base so native wheels match: `--target zip --output type=local,dest=DIR`
+# gives DIR/tiler.zip (the whole app) and DIR/router.zip (the OGC dispatcher's
+# front: no GDAL, xarray or numpy). Both are byte-identical across builds.
+FROM builder AS zipbuild
+COPY package/slim.py /build/slim.py
+COPY src/ycgs_titiler /asset/ycgs_titiler
+RUN mkdir -p /asset/lib && cp /usr/lib64/libexpat.so.1 /asset/lib/ \
+ && python /build/slim.py /asset /tiler.zip --tarball
+# The router: the dispatcher's metadata and routing; tiler-rendered tiles are invoked from the tiler function.
+RUN uv pip install --no-cache --target /router "fastapi>=0.115" "httpx>=0.28" "mangum==0.19.0" "pyyaml>=6" \
+      "anyio" "obstore" "pmtiles>=3.4" \
+ && mkdir -p /router/ycgs_titiler/ogc \
+ && cp /asset/ycgs_titiler/__init__.pyc /asset/ycgs_titiler/lookups.pyc \
+       /asset/ycgs_titiler/router_handler.pyc /router/ycgs_titiler/ \
+ && cp /asset/ycgs_titiler/ogc/*.pyc /asset/ycgs_titiler/ogc/products.yaml /router/ycgs_titiler/ogc/ \
+ && python /build/slim.py /router /router.zip
+
+FROM scratch AS zip
+COPY --from=zipbuild /tiler.zip /router.zip /
+# endregion zip
+
 # Lambda (the default target: last stage).
 FROM app AS lambda
 CMD ["ycgs_titiler.handler.handler"]
