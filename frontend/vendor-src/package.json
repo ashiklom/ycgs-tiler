@@ -1,0 +1,8 @@
+{
+  "name": "ycgs-tiler-frontend-vendor",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "aws4fetch": "^1.0.20", "pmtiles": "^4.3.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

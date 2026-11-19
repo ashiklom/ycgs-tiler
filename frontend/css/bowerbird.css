@@ -1,0 +1,2379 @@
+:root {
+  /* Yale palette, as on geospatial.yale.edu (YaleSites) */
+  --yale-blue: #00356b;
+  --blue-medium: #276bbe;
+  --blue-light: #63aaff;
+  --blue-soft: #e8f1f8;
+  --gray-100: #f7f7f7;
+  --gray-200: #d9d9d9;
+  --gray-300: #bababa;
+  --control-border: #8a8a8a; /* buttons and form fields: 3.4:1 on white, 3.2:1 on --gray-100 (WCAG 1.4.11) */
+  --gray-500: #6b6b6b; /* muted text: 4.97:1 on --gray-100, 5.33:1 on white (WCAG 1.4.3) */
+  --gray-700: #4a4a4a;
+  --gray-900: #1c1c1c;
+
+  --header-top-h: 46px;
+  --header-main-h: 56px;
+  --header-h: calc(var(--header-top-h) + var(--header-main-h));
+  --footer-h: 28px;
+  --bg: var(--gray-100);
+  --panel: #ffffff;
+  --ink: var(--gray-900);
+  --muted: var(--gray-500);
+  --line: var(--gray-200);
+  --accent: var(--blue-medium);
+  --accent-soft: var(--blue-soft);
+  --a: var(--yale-blue);
+  --b: #b8432c;
+  --nodata: #d0d0d0;
+  /* Latitude axis: fits its longest label ("85.00000°S") at the deepest zoom; set from
+     the label measured with the page's fonts at start-up (mapview.js fitLatitudeAxis). */
+  --axis-w: 76px;
+  --axis-h: 22px;
+  --serif: YaleNew, Georgia, "Times New Roman", serif;
+  --sans: "Mallory Compact", Mallory, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--sans);
+  font-size: 93.75%; /* 15px at the browser's default 16px, and follows the reader's font-size setting (WCAG 1.4.4) */
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- skip link: off-screen until focused ---------- */
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: #fff;
+  color: var(--yale-blue);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 3px solid var(--blue-light);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---------- header (as geospatial.yale.edu: Yale blue, two tiers) ---------- */
+
+.app-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--header-h);
+  z-index: 20;
+  padding: 0 24px;
+  background: var(--yale-blue);
+  color: #fff;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--header-top-h);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand img {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+.header-main {
+  display: flex;
+  align-items: stretch;
+  gap: 36px;
+  height: var(--header-main-h);
+}
+
+.app-header h1 {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.8667rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.app-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.tabs-nav {
+  display: flex;
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tabs button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 10px 8px 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 1.2667rem;
+}
+
+.tabs button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tabs button[aria-selected="true"] {
+  border-bottom-color: var(--blue-light);
+}
+
+.header-options {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- place search (location.js) ---------- */
+
+/* outlined pill, like the YaleSites "Search this site" control */
+.place-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: clamp(180px, 24vw, 320px);
+  border: 1.5px solid #fff;
+  border-radius: 18px;
+}
+
+.ps-icon {
+  padding: 0 2px 0 12px;
+  font-size: 1.1333rem;
+}
+
+.ps-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 4px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.ps-input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ps-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.place-search:focus-within {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The input has no outline of its own: the pill shows keyboard focus (WCAG 2.4.7) */
+.place-search:has(.ps-input:focus-visible) {
+  outline: 3px solid var(--blue-light);
+  outline-offset: 2px;
+}
+
+.ps-clear:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+
+.ps-clear {
+  min-height: 24px;
+  visibility: hidden;
+  border: 0;
+  background: none;
+  color: #fff;
+  padding: 0 12px 0 4px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.place-search.has-place .ps-clear {
+  visibility: visible;
+}
+
+.ps-list,
+.tools-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--gray-300);
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0, 30, 60, 0.22);
+}
+
+.ps-item,
+.tools-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ps-item:hover,
+.ps-item.active,
+.tools-item:hover {
+  background: var(--gray-100);
+}
+
+.ps-mark {
+  width: 14px;
+  color: var(--accent);
+}
+
+.ps-item.starred .ps-mark {
+  color: #c79100;
+}
+
+.ps-note,
+.tools-note {
+  padding: 6px 8px;
+  color: var(--muted);
+  font-size: 0.8667rem;
+}
+
+/* ---------- location-specific tools menu ---------- */
+
+.tools-menu {
+  position: relative;
+}
+
+.pill {
+  white-space: nowrap;
+  padding: 4px 14px;
+  border: 1.5px solid #fff;
+  border-radius: 18px;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tools-button.active {
+  border-color: var(--blue-light);
+}
+
+.tools-list {
+  left: auto;
+  width: 300px;
+}
+
+.tools-head {
+  padding: 6px 8px 2px;
+  color: var(--yale-blue);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tools-item {
+  justify-content: space-between;
+}
+
+.tools-item.active {
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+.tools-where {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--header-h);
+}
+
+/* ---------- footer (University links, as on geospatial.yale.edu) ---------- */
+
+.app-footer {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: var(--footer-h);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 24px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--yale-blue);
+  color: #fff;
+  font-size: 0.8667rem;
+}
+
+/* At the footer's left, styled as its links */
+.footer-shortcuts {
+  margin-right: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.footer-shortcuts:hover,
+.footer-shortcuts:focus-visible {
+  text-decoration: none;
+}
+
+.footer-shortcuts:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 12px 0 16px;
+}
+
+.shortcuts dt {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.shortcuts dd {
+  margin: 0;
+}
+
+/* Underlined; the underline goes on hover/focus, as YaleSites' "underline-with-icon" links */
+.app-footer a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.app-footer a:hover,
+.app-footer a:focus-visible {
+  text-decoration: none;
+}
+
+.app-footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* External-link arrow (YaleSites "Link Purpose" icon), in the link's color */
+.ext-icon {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+  background: currentColor;
+  -webkit-mask: url("../img/external-link.svg") center / contain no-repeat;
+  mask: url("../img/external-link.svg") center / contain no-repeat;
+}
+
+/* Read by screen readers, not shown */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* deck.gl's map canvases are tab stops (arrow keys pan) with an inline outline:none */
+.map canvas:focus-visible,
+#grid-deck canvas:focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: -3px;
+}
+
+/* ---------- common controls ---------- */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.btn,
+.icon-btn {
+  border: 1px solid var(--control-border);
+  background: var(--panel);
+  border-radius: 2px;
+  padding: 5px 12px;
+  color: var(--yale-blue);
+  cursor: pointer;
+}
+
+.btn:hover,
+.icon-btn:hover {
+  border-color: var(--yale-blue);
+  background: var(--blue-soft);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn.subtle {
+  background: transparent;
+}
+
+.icon-btn {
+  min-width: 28px;
+  min-height: 24px; /* targets of at least 24 x 24 px (WCAG 2.5.8) */
+  padding: 4px 8px;
+  line-height: 1;
+  font-size: 0.8rem;
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.field select {
+  padding: 3px 6px;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.segmented button {
+  border: 0;
+  background: var(--panel);
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--line);
+}
+
+.segmented button[aria-pressed="true"],
+.segmented button[aria-checked="true"] {
+  background: var(--yale-blue);
+  color: #fff;
+}
+
+.slot-tag {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  font-weight: 500;
+  font-size: 0.8667rem;
+  color: #fff;
+  flex: none;
+}
+
+.tag-a {
+  background: var(--a);
+}
+
+.tag-b {
+  background: var(--b);
+}
+
+/* ---------- picker ---------- */
+
+.picker-host {
+  min-width: 0;
+}
+
+.picker-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 340px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 3px 10px;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  background: var(--panel);
+  cursor: pointer;
+  text-align: left;
+}
+
+.picker-button.compact {
+  width: 100%;
+  min-height: 34px;
+}
+
+.picker-button:hover,
+.picker-button.open {
+  border-color: var(--yale-blue);
+}
+
+.pb-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.pb-path {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-label {
+  flex: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-label.placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.caret {
+  color: var(--muted);
+}
+
+.picker-popup {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--gray-300);
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0, 30, 60, 0.22);
+  overflow: hidden;
+}
+
+.pk-search {
+  margin: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--control-border);
+  border-radius: 18px;
+}
+
+.pk-tree {
+  overflow-y: auto;
+  padding: 0 4px 8px;
+}
+
+.pk-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 5px 6px 3px calc(6px + var(--depth) * 16px);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pk-group[style*="--depth:0"] {
+  color: var(--yale-blue);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.pk-caret {
+  width: 12px;
+  font-size: 0.6667rem;
+}
+
+.pk-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: calc(10px + var(--depth) * 16px);
+  border-radius: 5px;
+}
+
+.pk-item:hover,
+.pk-item:focus-within {
+  background: var(--gray-100);
+}
+
+.pk-item.current {
+  background: var(--accent-soft);
+}
+
+.pk-pick {
+  flex: 1;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 5px 4px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.pk-item.current .pk-pick {
+  font-weight: 500;
+}
+
+.pk-empty {
+  padding: 12px;
+  color: var(--muted);
+}
+
+/* ---------- map frame: axes + map ---------- */
+
+/* #region map-frame-css */
+.map-frame {
+  display: grid;
+  grid-template-columns: var(--axis-w) 1fr;
+  grid-template-rows: 1fr var(--axis-h);
+  min-height: 0;
+}
+/* #endregion map-frame-css */
+
+.axis {
+  position: relative;
+  overflow: hidden;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.axis-left {
+  border-right: 1px solid var(--gray-300);
+}
+
+.axis-bottom {
+  grid-column: 2;
+  border-top: 1px solid var(--gray-300);
+}
+
+.axis-left .tick {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  padding-right: 7px;
+  white-space: nowrap;
+}
+
+.axis-left .tick::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 4px;
+  border-top: 1px solid var(--gray-300);
+}
+
+.axis-bottom .tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding-top: 5px;
+  white-space: nowrap;
+}
+
+.axis-bottom .tick::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 4px;
+  border-left: 1px solid var(--gray-300);
+}
+
+.map {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.map > canvas {
+  z-index: 0;
+}
+
+.scalebar {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 4px 8px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.scalebar .scale {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.scalebar .ticks {
+  display: flex;
+  justify-content: space-between;
+}
+
+.scalebar .bar {
+  height: 6px;
+  border: 1px solid #000;
+  background: linear-gradient(to right, #fff 50%, #000 50%);
+}
+
+/* Match the bar's outer height (6px + 2px border) so the text centers on it */
+.scalebar .unit {
+  height: 8px;
+  line-height: 8px;
+}
+
+.map-message {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: rgba(0, 53, 107, 0.9);
+  color: #fff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.map-message.error {
+  padding: 0;
+  background: rgba(160, 30, 30, 0.9);
+}
+
+/* "N tiles failed to load. Click to retry" */
+.map-retry {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #fff;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  pointer-events: auto; /* the message itself lets pointer events through to the map */
+}
+
+.map-retry:hover {
+  text-decoration: none;
+}
+
+.map-retry:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#drag-label {
+  position: fixed;
+  left: -1000px;
+  top: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  font-size: 0.8667rem;
+  font-weight: 500;
+}
+
+/* ---------- viewer ---------- */
+
+#viewer {
+  height: calc(100vh - var(--footer-h));
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 10px) 16px 10px;
+  margin-top: calc(-1 * var(--header-h));
+  gap: 8px;
+}
+
+.viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.compare-toggle {
+  padding: 0 4px;
+}
+
+#opacity-slider {
+  width: 120px;
+}
+
+.viewer-titles,
+.viewer-legends {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 16px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.subtitle {
+  white-space: pre-line;
+  font-size: 0.9333rem;
+  color: var(--gray-700);
+  margin-top: 2px;
+}
+
+/* Time and links on one line; the links start at a fixed offset (pushed right only by a long time label). */
+.title-meta {
+  display: grid;
+  grid-template-columns: minmax(11.5em, max-content) auto;
+  column-gap: 16px;
+  align-items: baseline;
+  font-size: 0.9333rem;
+  color: var(--gray-700);
+  margin-top: 2px;
+}
+
+.title-links {
+  display: flex;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.title-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.title-links a:hover {
+  text-decoration: underline;
+}
+
+.subtitle.compact {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.view-line {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.view-line a {
+  color: var(--accent);
+}
+
+.viewer-frame {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 8px 10px 4px 0;
+}
+
+#viewer-map {
+  background: var(--gray-300);
+}
+
+.key-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.key-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 28px;
+  min-width: 0;
+}
+
+.map-buttons {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.map-buttons button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.map-buttons button + button {
+  border-top: 1px solid var(--line);
+}
+
+.map-buttons button:hover {
+  background: #fff;
+  color: var(--yale-blue);
+}
+
+/* swipe divider */
+.swipe-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  margin-left: -12px;
+  z-index: 4;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.swipe-handle::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.swipe-grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.swipe-grip::before {
+  content: "◂ ▸";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.7333rem;
+  color: #333;
+  white-space: nowrap;
+}
+
+#viewer-map.spy {
+  cursor: crosshair;
+}
+
+/* ---------- colorbar / legend ---------- */
+
+.colorbar {
+  width: 340px;
+  max-width: 100%;
+  padding-bottom: 16px;
+}
+
+.cb-label {
+  font-size: 0.8667rem;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.cb-bar {
+  display: flex;
+  height: 14px;
+}
+
+.cb-ramp {
+  flex: 1;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+.cb-bar > :first-child.cb-ramp {
+  border-left: 1px solid #000;
+}
+
+.cb-bar > :last-child.cb-ramp {
+  border-right: 1px solid #000;
+}
+
+/* extend arrows: SVG triangles with the ramp's black outline (mapview.js extArrow) */
+.cb-ext {
+  display: block;
+  width: 12px;
+  height: 14px;
+  flex: none;
+}
+
+.cb-ticks {
+  position: relative;
+  margin: 0 12px;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cb-bar:not(:has(.under)) + .cb-ticks {
+  margin-left: 0;
+}
+
+.cb-bar:not(:has(.over)) + .cb-ticks {
+  margin-right: 0;
+}
+
+.cb-ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding-top: 4px;
+}
+
+.cb-ticks span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 3px;
+  border-left: 1px solid #000;
+}
+
+.legend {
+  font-size: 0.8rem;
+}
+
+.lg-title {
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.lg-entries {
+  display: grid;
+  grid-template-columns: repeat(var(--ncol), auto);
+  gap: 3px 16px;
+  justify-content: start;
+}
+
+.lg-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 18px;
+  height: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  flex: none;
+}
+
+.source {
+  font-size: 0.8rem;
+  color: var(--muted);
+  align-self: flex-end;
+}
+
+.source-detail {
+  white-space: pre-line;
+}
+
+/* ---------- grid ---------- */
+
+#grid {
+  padding: 10px 16px calc(40px + var(--footer-h));
+}
+
+.grid-toolbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0;
+  background: var(--bg);
+}
+
+.rearrange-banner {
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: #fff4d6;
+  border: 1px solid #ffd55c;
+  color: #6b4e00;
+  font-size: 0.8667rem;
+}
+
+.grid-slots {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 14px;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 10px 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  /* no background: the grid's maps are drawn on a canvas behind the slots */
+}
+
+.slot-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 10px;
+}
+
+.slot-head .picker-host {
+  flex: 1;
+}
+
+.drag-grip {
+  display: none;
+  color: var(--muted);
+  font-size: 1.0667rem;
+  cursor: grab;
+}
+
+.slot-title {
+  padding-left: 10px;
+  min-height: 52px; /* title, subtitle, view line: keeps maps aligned across a row */
+}
+
+.slot-title .title {
+  font-size: 1.2rem;
+}
+
+.slot-title .subtitle {
+  font-size: 0.8rem;
+}
+
+.slot-title .view-line {
+  font-size: 0.8rem;
+}
+
+.slot-frame {
+  --axis-h: 20px;
+}
+
+.slot-map {
+  aspect-ratio: 16 / 9;
+}
+
+.slot.empty .slot-map {
+  border: 2px dashed var(--gray-300);
+  border-radius: 4px;
+}
+
+.slot.empty .axis {
+  border: 0;
+}
+
+.add-image {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.0667rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.add-image:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.add-image .plus {
+  font-size: 1.7333rem;
+  font-weight: 400;
+}
+
+.slot-key {
+  padding-left: 10px;
+  min-height: 0;
+}
+
+.slot-key .colorbar {
+  width: 260px;
+}
+
+.slot .scalebar {
+  font-size: 0.8rem;
+  left: 6px;
+  bottom: 6px;
+}
+
+.grid-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.grid-actions #add-row {
+  padding: 8px 28px;
+  font-weight: 500;
+}
+
+/* #region grid-canvas-css */
+/* The grid's deck.gl canvas sits behind the page; the slots' map areas are
+   transparent holes that pass pointer events through to it. */
+#grid-deck {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: var(--footer-h);
+  z-index: 0;
+}
+
+body.grid-active main,
+body.grid-active #grid,
+body.grid-active .grid-slots,
+body.grid-active .slot,
+body.grid-active .slot-frame,
+body.grid-active .slot-map {
+  pointer-events: none;
+}
+
+body.grid-active .grid-toolbar,
+body.grid-active .grid-actions,
+body.grid-active .slot-head,
+body.grid-active .slot-title,
+body.grid-active .slot-key,
+body.grid-active .add-image,
+body.grid-active .axis {
+  pointer-events: auto;
+}
+/* #endregion grid-canvas-css */
+
+/* rearrange mode */
+.rearrange-overlay {
+  display: none;
+}
+
+#grid.rearranging .slot {
+  pointer-events: auto;
+  border: 2px dashed var(--accent);
+  background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(39, 107, 190, 0.06) 10px 20px);
+}
+
+#grid.rearranging .slot:not(.empty) {
+  cursor: grab;
+}
+
+#grid.rearranging .drag-grip {
+  display: inline;
+}
+
+#grid.rearranging .slot:not(.empty) .rearrange-overlay {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(39, 107, 190, 0.12);
+  box-shadow: inset 0 0 0 2px rgba(39, 107, 190, 0.6);
+}
+
+#grid.rearranging .slot:not(.empty) .rearrange-overlay {
+  align-content: center;
+  gap: 8px;
+}
+
+.move-buttons {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto; /* the slot's map area passes pointer events to the grid canvas */
+}
+
+.move-buttons .btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rearrange-overlay > span {
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: rgba(0, 53, 107, 0.85);
+  color: #fff;
+  font-size: 0.8667rem;
+  font-weight: 500;
+}
+
+#grid.rearranging .slot.dragging {
+  opacity: 0.4;
+}
+
+#grid.rearranging .slot.drop-target {
+  border-style: solid;
+  border-color: var(--b);
+  box-shadow: 0 0 0 3px rgba(184, 67, 44, 0.25);
+}
+
+#grid.rearranging .slot.empty .add-image {
+  pointer-events: none;
+}
+
+.fatal {
+  max-width: 640px;
+  margin: 80px auto;
+  padding: 20px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  line-height: 1.5;
+}
+
+/* ---------- credentials ---------- */
+
+.cred-button {
+  white-space: nowrap;
+  padding: 4px 14px 4px 10px;
+  border: 1.5px solid #fff;
+  border-radius: 18px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cred-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cred-button.has-keys {
+  border-color: var(--blue-light);
+}
+
+.credentials-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.credentials-dialog::backdrop {
+  background: rgba(0, 20, 50, 0.35);
+}
+
+.credentials-dialog h2 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.cred-intro,
+.cred-help {
+  font-size: 0.8667rem;
+  color: var(--gray-700);
+  margin: 4px 0 10px;
+}
+
+.cred {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  margin: 0 0 12px;
+  padding: 8px 12px 4px;
+}
+
+.cred legend {
+  font-weight: 500;
+  padding: 0 4px;
+}
+
+.cred-for {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8667rem;
+}
+
+.cred-row {
+  display: flex;
+  gap: 6px;
+}
+
+.cred-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8667rem;
+}
+
+.cred-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.8667rem;
+}
+
+.cred-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn.primary {
+  background: var(--yale-blue);
+  border-color: var(--yale-blue);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: var(--blue-medium);
+}
+
+/* ---------- locked / cloud-only images in the picker ---------- */
+
+.req-icon {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 0.8rem;
+}
+
+.req-icon.cloud {
+  color: var(--accent);
+}
+
+.pk-item.unavailable .pk-pick {
+  color: var(--gray-500);
+  cursor: not-allowed;
+}
+
+.pk-item.unavailable.credential .pk-pick {
+  cursor: pointer;
+}
+
+/* no data in the map's view: a hint only (still selectable); the ⌖ icon and hidden text say so */
+.pk-item.outside .pk-pick,
+.pk-group.outside {
+  color: var(--gray-500);
+}
+
+.req-icon.outside {
+  color: var(--gray-500);
+}
+
+/* ---------- time controls ---------- */
+
+.time-host {
+  display: contents;
+}
+
+.time-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 0.9333rem;
+}
+
+.time-control.compact {
+  padding-left: 10px;
+  font-size: 0.8rem;
+  gap: 4px 6px;
+}
+
+.tc-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.tc-date,
+.tc-date2,
+.tc-list,
+.tc-hour,
+.tc-option select {
+  padding: 4px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.tc-date,
+.tc-date2 {
+  min-width: 118px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--yale-blue);
+}
+
+.compact .tc-date,
+.compact .tc-list,
+.compact .tc-hour {
+  padding: 2px 6px;
+  min-width: 0;
+}
+
+.tc-list {
+  max-width: 340px;
+}
+
+.tc-fixed {
+  font-weight: 500;
+}
+
+.tc-latest {
+  padding: 3px 8px;
+  font-size: 0.8rem;
+}
+
+.tc-latest.active {
+  background: var(--yale-blue);
+  border-color: var(--yale-blue);
+  color: #fff;
+}
+
+.tc-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--gray-700);
+}
+
+.tc-filter input {
+  width: 90px;
+  accent-color: var(--accent);
+}
+
+/* hidden, but still the slider's label for screen readers */
+.compact .tc-filter span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tc-filter output {
+  min-width: 44px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.tc-status.error {
+  color: #a01e1e;
+  cursor: help;
+}
+
+.tc-advanced {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.tc-window,
+.tc-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tc-help {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.time-popup {
+  position: fixed;
+  z-index: 50;
+  width: 300px;
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--gray-300);
+  border-radius: 2px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  font-size: 0.8667rem;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.cal-title {
+  flex: 1;
+  font-weight: 500;
+  text-align: right;
+}
+
+.cal-year {
+  padding: 2px 4px;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.cal-grid > span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cal-grid button,
+.cal-months button {
+  position: relative;
+  padding: 5px 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cal-months {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.cal-grid button:disabled,
+.cal-months button:disabled {
+  color: var(--gray-300);
+  cursor: default;
+}
+
+.cal-grid button.has,
+.cal-months button:not(:disabled) {
+  font-weight: 600;
+  color: var(--yale-blue);
+  background: var(--blue-soft);
+}
+
+.cal-grid button.has::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cal-grid button.inrange {
+  background: #dce9f6;
+}
+
+.cal-grid button.sel,
+.cal-months button.sel {
+  background: var(--yale-blue);
+  color: #fff;
+}
+
+.cal-grid button:not(:disabled):hover,
+.cal-months button:not(:disabled):hover {
+  border-color: var(--yale-blue);
+}
+
+.cal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.cal-key {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cal-key .dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- map notices (unavailable here, timestep missing, locked) ---------- */
+
+.map-notice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(460px, 90%);
+  pointer-events: none;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.95);
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font-size: 0.9333rem;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.notice.loading {
+  border-left-color: var(--gray-300);
+  color: var(--gray-700);
+}
+
+.notice.error,
+.notice.missing,
+.notice.empty {
+  border-left-color: #c77d00;
+}
+
+.notice.error {
+  border-left-color: #a01e1e;
+}
+
+.notice-icon {
+  font-size: 1.2rem;
+}
+
+.notice-btn {
+  flex: none;
+  padding: 3px 10px;
+}
+
+.slot .notice {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+}
+
+body.grid-active .time-control,
+body.grid-active .map-notice .notice,
+body.grid-active .tc-advanced {
+  pointer-events: auto;
+}
+
+/* ---------- animation ---------- */
+
+#animation,
+#icesat2 {
+  height: calc(100vh - var(--footer-h));
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 10px) 16px 10px;
+  margin-top: calc(-1 * var(--header-h));
+  gap: 8px;
+}
+
+.anim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.anim-controls input[type="date"] {
+  padding: 3px 6px;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+}
+
+.anim-count-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.anim-count {
+  font-size: 0.8667rem;
+  color: var(--muted);
+}
+
+.anim-size {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.anim-size.warn {
+  color: #a35a00;
+}
+
+.anim-progress {
+  position: relative;
+  width: 260px;
+  height: 22px;
+  border: 1px solid var(--gray-300);
+  border-radius: 2px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.anim-progress .bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--blue-light);
+  transition: width 0.15s;
+}
+
+.anim-progress.error .bar {
+  background: #e7a3a3;
+}
+
+.anim-progress-text {
+  position: relative;
+  display: block;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+#anim-map {
+  background: var(--gray-300);
+}
+
+.anim-timeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.anim-timeline .play {
+  width: 40px;
+  height: 32px;
+  font-size: 0.9333rem;
+}
+
+.anim-slider-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 120px;
+}
+
+#anim-slider {
+  width: 100%;
+  accent-color: var(--yale-blue);
+}
+
+.anim-ticks {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -4px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.anim-ticks span {
+  position: absolute;
+  width: 1px;
+  height: 6px;
+  background: var(--gray-500);
+}
+
+.anim-date {
+  min-width: 170px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--yale-blue);
+}
+
+.anim-legend,
+.anim-title {
+  flex: none;
+}
+
+/* ---------- ICESat-2 ---------- */
+
+.is2-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 2fr) 3fr;
+  gap: 16px;
+}
+
+.is2-left,
+.is2-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.is2-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.is2-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--control-border);
+  border-left: 4px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  text-align: left;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.is2-line[aria-pressed="true"] {
+  border-color: var(--line);
+  box-shadow: 0 0 0 2px var(--line) inset;
+  background: var(--blue-soft);
+}
+
+.is2-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--line-ink, #fff); /* black or white by the beam color's luminance (WCAG 1.4.3) */
+  font-weight: 700;
+}
+
+/* ICESat-2 photon classes: legend entries that show / hide the class in the profile */
+.lg-toggle {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lg-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.lg-toggle[aria-pressed="false"] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.lg-toggle[aria-pressed="false"] .swatch {
+  background: transparent !important;
+}
+
+.is2-map-frame {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 8px 10px 4px 0;
+}
+
+#is2-map {
+  background: var(--gray-300);
+}
+
+.is2-arrow {
+  position: absolute;
+  left: -14px;
+  top: -20px;
+  z-index: 3;
+  width: 28px;
+  height: 34px;
+  transform-origin: 14px 20px;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.is2-arrow path {
+  fill: var(--line);
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.is2-arrow.dragging {
+  cursor: grabbing;
+}
+
+.is2-arrow:focus-visible {
+  outline: 2px solid var(--yale-blue);
+  outline-offset: 2px;
+}
+
+.is2-map-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  font-size: 0.8667rem;
+}
+
+.is2-plot {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+#is2-profile {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.is2-under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8667rem;
+}
+
+.is2-readout .muted,
+.is2-help {
+  color: var(--muted);
+}
+
+.is2-help {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.swatch.round {
+  border-radius: 50%;
+}
+
+.is2-title .title {
+  font-size: 1.3333rem;
+}
+
+@media (max-width: 900px) {
+  .is2-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(300px, 1fr) minmax(320px, 1fr);
+  }
+}
+
+/* ---------- small screens and high zoom (WCAG 1.4.10 Reflow) ----------
+   Below 760 CSS px wide (a phone, or a 1280 px window at 200-400% zoom) or 500 px high, the
+   header and footer scroll with the page instead of staying fixed, the header's rows wrap,
+   and the panels grow with their content, the maps keeping a usable height. */
+@media (max-width: 760px), (max-height: 500px) {
+  :root {
+    --header-h: 0px;
+    --footer-h: 0px;
+  }
+
+  .app-header {
+    position: relative;
+    height: auto;
+    padding: 0 12px;
+  }
+
+  .header-main {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 4px 16px;
+    padding-bottom: 10px;
+  }
+
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .tabs {
+    overflow-x: auto;
+  }
+
+  .tabs button {
+    padding-bottom: 4px;
+  }
+
+  .header-options {
+    flex-wrap: wrap;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .place-search {
+    flex: 1 1 200px;
+    width: auto;
+  }
+
+  .app-footer {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    height: auto;
+    padding: 6px 12px;
+    row-gap: 2px;
+    white-space: normal;
+  }
+
+  #viewer,
+  #animation,
+  #icesat2 {
+    height: auto;
+    padding: 10px 12px;
+  }
+
+  #grid {
+    padding: 10px 12px 24px;
+  }
+
+  .viewer-frame,
+  .is2-map-frame {
+    flex: none;
+    height: max(260px, 60vh);
+  }
+
+  /* the picker leaves room for its ◀ ▶ buttons */
+  .control-group {
+    flex-wrap: wrap;
+  }
+
+  .viewer-controls .picker-button,
+  .anim-controls .picker-button {
+    width: min(340px, calc(100vw - 100px));
+  }
+
+  .title-meta {
+    grid-template-columns: auto;
+  }
+
+  .title-links {
+    flex-wrap: wrap;
+  }
+
+  .grid-toolbar,
+  .anim-timeline {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .grid-toolbar {
+    position: static; /* a wrapped toolbar would cover much of a short screen */
+  }
+
+  .anim-slider-wrap {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- key to the empty areas of a map (mapview.js keyHTML) ---------- */
+.empty-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 0.8rem;
+  color: var(--gray-700);
+}
+
+.empty-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ek-swatch {
+  width: 18px;
+  height: 12px;
+  border: 1px solid var(--control-border);
+}
+
+.ek-scene {
+  background: radial-gradient(circle, #8c8c8c 1.2px, transparent 1.6px) 0 0 / 8px 8px, #fff;
+}
+
+.ek-none {
+  background: var(--nodata);
+}
+
+.ek-failed {
+  background: repeating-linear-gradient(-45deg, rgba(190, 30, 30, 0.85) 0 2px, rgba(190, 30, 30, 0.12) 2px 8px);
+}

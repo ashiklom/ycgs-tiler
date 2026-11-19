@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiler benchmarks, grid | Yale Center for Geospatial Solutions</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://yale-webfonts.yalespace.org/fonts.min.css" />
+    <link rel="stylesheet" href="css/bowerbird.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script type="module" src="js/compare.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="app-header">
+      <div class="header-top">
+        <a class="brand" href="https://geospatial.yale.edu/" title="Yale Center for Geospatial Solutions">
+          <img src="img/ycgs-wordmark-white.png" alt="Yale Center for Geospatial Solutions" />
+        </a>
+      </div>
+      <div class="header-main">
+        <h1><img class="app-icon" src="img/bowerbird.svg" alt="" />Tiler benchmarks</h1>
+        <nav class="tabs-nav" aria-label="Pages">
+          <div class="tabs">
+            <a class="tab" href="index.html">Viewer</a>
+            <a class="tab" href="compare.html" aria-current="page">Grid</a>
+          </div>
+        </nav>
+        <div class="header-options" id="signin"></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="bench-main">
+      <div class="bench-controls">
+        <label>Product <select id="product"></select></label>
+        <button class="pill" id="run-path" title="The benchmark path on every map at once (one view change at a time)">Run path</button>
+        <button class="pill" id="home">New Haven</button>
+        <fieldset class="slot-picker" id="slots"><legend class="visually-hidden">Back-ends</legend></fieldset>
+      </div>
+      <div class="bench-body">
+        <div id="map" class="bench-map"><div class="grid-labels" id="labels"></div></div>
+      </div>
+      <div class="results" id="results" hidden></div>
+    </main>
+  </body>
+</html>
