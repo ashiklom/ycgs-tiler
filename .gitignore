@@ -1,0 +1,29 @@
+# Local secrets: test user password, cached tokens, generated front-end config
+.secrets/
+frontend/config.json
+bench/results/raw/
+
+# Terraform / OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+**tfplan
+!*.tfvars.example
+.infracost/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# PMTiles builds (local)
+pmtiles/out/
+
+.DS_Store
+.env
