@@ -117,3 +117,44 @@ variable "read_buckets" {
   description = "S3 buckets the function may read (hybrid dispatcher: PMTiles)"
   default     = []
 }
+
+# region packaging-variables
+variable "package_type" {
+  type        = string
+  description = "Image (container image_uri) or Zip (managed python3.14 runtime; zip_dir/zip_tag)"
+  default     = "Image"
+  validation {
+    condition     = contains(["Image", "Zip"], var.package_type)
+    error_message = "package_type must be Image or Zip."
+  }
+}
+
+variable "zip_dir" {
+  type        = string
+  description = "Local directory with tiler.zip (and router.zip): the tiler image's `zip` build target"
+  default     = null
+}
+
+variable "zip_tag" {
+  type        = string
+  description = "Content hash of the zips (part of their S3 keys: a new tag deploys new code)"
+  default     = null
+}
+
+variable "router" {
+  type        = bool
+  description = "Put the router Lambda (router.zip: OGC metadata, outside providers, PMTiles) in front: API Gateway, the function URL and CloudFront call it, and it invokes the tiler for the rest. Needs package_type Zip"
+  default     = false
+}
+
+variable "router_memory_size" {
+  type    = number
+  default = 1024
+}
+
+variable "ephemeral_storage_mb" {
+  type        = number
+  description = "Zip packages unpack their dependencies to /tmp (about 350 MB)"
+  default     = 1024
+}
+# endregion packaging-variables

@@ -17,7 +17,9 @@ output "deployments" {
       snap_start       = m.snap_start
       function_name    = m.function_name
       live_version     = m.live_version
-      image            = "${local.repositories[k]}:${local.image_tag}"
+      image            = var.packaging == "image" ? "${local.repositories[k]}:${local.image_tag}" : null
+      package_type     = m.package_type
+      router_function  = m.router_function_name
       lookup_table     = m.lookup_table
       prune_function   = m.prune_function_name
     }

@@ -52,3 +52,12 @@ output "authorizer_issuer" {
   description = "Issuer the direct endpoint's JWT authorizer accepts"
   value       = aws_apigatewayv2_authorizer.jwt.jwt_configuration[0].issuer
 }
+
+output "router_function_name" {
+  description = "Router Lambda (null without the router)"
+  value       = var.router ? aws_lambda_function.router[0].function_name : null
+}
+
+output "package_type" {
+  value = var.package_type
+}

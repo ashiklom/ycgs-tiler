@@ -225,3 +225,25 @@ variable "pmtiles" {
   default     = {}
 }
 # endregion ogc-variables
+
+# region packaging
+variable "packaging" {
+  type        = string
+  description = "image: a container image per region (ECR); zip: zip packages on the managed Python 3.14 runtime (smaller, no image to load lazily: faster cold starts)"
+  default     = "image"
+  validation {
+    condition     = contains(["image", "zip"], var.packaging)
+    error_message = "packaging must be image or zip."
+  }
+}
+
+variable "router" {
+  type        = bool
+  description = "A router Lambda in front of each deployment (OGC metadata, outside providers and PMTiles without the tiler's start-up); needs packaging = zip and ogc"
+  default     = false
+  validation {
+    condition     = !var.router || var.packaging == "zip"
+    error_message = "router needs packaging = \"zip\"."
+  }
+}
+# endregion packaging

@@ -37,3 +37,10 @@ from ycgs_titiler.handler import handler  # noqa: F401
 
 print(json.dumps({"ycgs_init": {"unpack_s": round(_t1 - _t0, 3), "unpacked": _unpacked,
                                 "import_s": round(time.perf_counter() - _t1, 3)}}), flush=True)
+
+
+def prune(event, context):
+    """The lookup cache's weekly prune job (same package, different handler)."""
+    from ycgs_titiler.prune import handler as prune_handler
+
+    return prune_handler(event, context)

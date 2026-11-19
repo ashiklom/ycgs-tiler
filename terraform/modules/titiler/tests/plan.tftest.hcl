@@ -299,3 +299,33 @@ run "ogc_routes_by_dataset_region" {
     error_message = "OGC collections must be routed to their dataset's deployment (noaa is the default origin)"
   }
 }
+
+run "zip_with_router" {
+  command = plan
+  variables {
+    packaging = "zip"
+    router    = true
+    ogc       = true
+  }
+  override_resource {
+    target = terraform_data.zip[0]
+    values = { output = "/tmp/zips" }
+  }
+  assert {
+    condition = alltrue([for m in [module.nasa, module.noaa, module.ecmwf] :
+    m.package_type == "Zip" && m.router_function_name != null])
+    error_message = "packaging = zip with router: zip functions and a router in every deployment"
+  }
+  assert {
+    condition     = length(terraform_data.image) == 0
+    error_message = "No container images with packaging = zip"
+  }
+}
+
+run "router_needs_zip" {
+  command = plan
+  variables {
+    router = true
+  }
+  expect_failures = [var.router]
+}
