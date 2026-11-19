@@ -257,6 +257,16 @@ resource "aws_apigatewayv2_route" "default" {
   authorizer_id      = aws_apigatewayv2_authorizer.jwt.id
 }
 
+# CORS preflights carry no token: without this route they would hit the
+# authorizer on $default and fail; API Gateway answers them from cors_configuration.
+resource "aws_apigatewayv2_route" "preflight" {
+  #checkov:skip=CKV_AWS_309:Preflight requests carry no credentials by design
+  api_id             = aws_apigatewayv2_api.this.id
+  route_key          = "OPTIONS /{proxy+}"
+  target             = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+  authorization_type = "NONE"
+}
+
 resource "aws_cloudwatch_log_group" "api" {
   #checkov:skip=CKV_AWS_158:AWS-managed encryption is sufficient for request logs
   #checkov:skip=CKV_AWS_338:Short retention (log_retention_days) keeps costs down
