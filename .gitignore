@@ -1,7 +1,7 @@
 # Local secrets: test user password, cached tokens, generated front-end config
 .secrets/
 frontend/config.json
-bench/results/raw/
+bench/results/**/raw/
 
 # Terraform / OpenTofu
 .terraform/

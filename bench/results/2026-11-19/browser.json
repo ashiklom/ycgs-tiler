@@ -1,0 +1,7842 @@
+[
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "landsat-truecolor",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 16561,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 763.7999999821186,
+    "requests": 8,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 2354.800000011921,
+    "requests": 12,
+    "bytes": 18875520
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 2864,
+    "requests": 12,
+    "bytes": 25167360
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 2060.0999999940395,
+    "requests": 9,
+    "bytes": 18875520
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 2248.100000023842,
+    "requests": 12,
+    "bytes": 25167360
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 1109.4000000059605,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 1140.5999999940395,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 884.6999999880791,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 967.4000000059605,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 747.1999999880791,
+    "requests": 3,
+    "bytes": 2097280
+   }
+  ],
+  "total_ms": 15140.09999999404,
+  "bytes": 115350400,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "landsat-truecolor",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 16202,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 889.2999999821186,
+    "requests": 8,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 2404.199999988079,
+    "requests": 12,
+    "bytes": 18875520
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 2343.699999988079,
+    "requests": 12,
+    "bytes": 25167360
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 2066.9000000059605,
+    "requests": 9,
+    "bytes": 18875520
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 2326.5,
+    "requests": 12,
+    "bytes": 25167360
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 1137,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 1079.5999999940395,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 886.1999999880791,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 972.0999999940395,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 687.5,
+    "requests": 3,
+    "bytes": 2097280
+   }
+  ],
+  "total_ms": 14792.999999940395,
+  "bytes": 115350400,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "landsat-truecolor",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 17425,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 1227.0999999940395,
+    "requests": 8,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 2547.2000000178814,
+    "requests": 12,
+    "bytes": 18875520
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 3063.9000000059605,
+    "requests": 12,
+    "bytes": 25167360
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 2175.4000000059605,
+    "requests": 9,
+    "bytes": 18875520
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 2395.399999976158,
+    "requests": 12,
+    "bytes": 25167360
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 1005,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 1010.6000000238419,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 978.6000000238419,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 1008.3000000119209,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 571.9000000059605,
+    "requests": 3,
+    "bytes": 2097280
+   }
+  ],
+  "total_ms": 15983.400000065565,
+  "bytes": 115350400,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "landsat-truecolor",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 17061,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 941.0999999940395,
+    "requests": 8,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 2425.699999988079,
+    "requests": 12,
+    "bytes": 18875520
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 2775.5,
+    "requests": 12,
+    "bytes": 25167360
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 2508.7000000178814,
+    "requests": 9,
+    "bytes": 18875520
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 2573.7000000178814,
+    "requests": 12,
+    "bytes": 25167360
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 910.9000000059605,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 905.8000000119209,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 967.3000000119209,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 992.1999999880791,
+    "requests": 3,
+    "bytes": 6291840
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 656.8999999761581,
+    "requests": 3,
+    "bytes": 2097280
+   }
+  ],
+  "total_ms": 15657.800000011921,
+  "bytes": 115350400,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "landsat-truecolor",
+  "backend": "ogc:direct",
+  "wall_ms": 24582,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 965.6999999880791,
+    "requests": 8,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 4292.699999988079,
+    "requests": 12,
+    "bytes": 2476600
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 2688,
+    "requests": 12,
+    "bytes": 4481505
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 3092.399999976158,
+    "requests": 9,
+    "bytes": 3570018
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 4836.5999999940395,
+    "requests": 12,
+    "bytes": 5409956
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 1269,
+    "requests": 3,
+    "bytes": 1158601
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 1123.4000000059605,
+    "requests": 3,
+    "bytes": 1165079
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 1675.3999999761581,
+    "requests": 3,
+    "bytes": 1204194
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 2464.7000000178814,
+    "requests": 3,
+    "bytes": 1103808
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 684.0999999940395,
+    "requests": 3,
+    "bytes": 23974
+   }
+  ],
+  "total_ms": 23091.999999940395,
+  "bytes": 20593735,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "landsat-truecolor",
+  "backend": "ogc:direct",
+  "wall_ms": 19185,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 967.8000000119209,
+    "requests": 8,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 2461.5,
+    "requests": 12,
+    "bytes": 2476600
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 3109.7000000178814,
+    "requests": 12,
+    "bytes": 4481505
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 2154.2000000178814,
+    "requests": 9,
+    "bytes": 3570018
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 2596.0999999940395,
+    "requests": 12,
+    "bytes": 5409956
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 1391.9000000059605,
+    "requests": 3,
+    "bytes": 1158601
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 1405.1000000238419,
+    "requests": 3,
+    "bytes": 1165079
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 1478.0999999940395,
+    "requests": 3,
+    "bytes": 1204194
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 1324.9000000059605,
+    "requests": 3,
+    "bytes": 1103808
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 808.2000000178814,
+    "requests": 3,
+    "bytes": 23974
+   }
+  ],
+  "total_ms": 17697.500000089407,
+  "bytes": 20593735,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "landsat-truecolor",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 18913,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 937.7000000178814,
+    "requests": 8,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 2125.800000011921,
+    "requests": 12,
+    "bytes": 2476600
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 2839.5999999940395,
+    "requests": 12,
+    "bytes": 4481505
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 2277.399999976158,
+    "requests": 9,
+    "bytes": 3570018
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 2827.5999999940395,
+    "requests": 12,
+    "bytes": 5409956
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 1480.0999999940395,
+    "requests": 3,
+    "bytes": 1158601
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 1529.199999988079,
+    "requests": 3,
+    "bytes": 1165079
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 1271.3999999761581,
+    "requests": 3,
+    "bytes": 1204194
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 1329.2999999821186,
+    "requests": 3,
+    "bytes": 1103808
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 856.0999999940395,
+    "requests": 3,
+    "bytes": 23974
+   }
+  ],
+  "total_ms": 17474.199999928474,
+  "bytes": 20593735,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "landsat-truecolor",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 17027,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 536.3000000119209,
+    "requests": 8,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 1896.6000000238419,
+    "requests": 12,
+    "bytes": 2476600
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 2329.7999999821186,
+    "requests": 12,
+    "bytes": 4481505
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 2475,
+    "requests": 9,
+    "bytes": 3570018
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 2672.5,
+    "requests": 12,
+    "bytes": 5409956
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 1267.9000000059605,
+    "requests": 3,
+    "bytes": 1158601
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 1219.199999988079,
+    "requests": 3,
+    "bytes": 1165079
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 978.4000000059605,
+    "requests": 3,
+    "bytes": 1204194
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 1388.800000011921,
+    "requests": 3,
+    "bytes": 1103808
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 760,
+    "requests": 3,
+    "bytes": 23974
+   }
+  ],
+  "total_ms": 15524.500000029802,
+  "bytes": 20593735,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "landsat-truecolor",
+  "backend": "pmtiles:s3",
+  "wall_ms": 4925,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 887.6999999880791,
+    "requests": 5,
+    "bytes": 101958
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 419.09999999403954,
+    "requests": 9,
+    "bytes": 274000
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 493.59999999403954,
+    "requests": 12,
+    "bytes": 448926
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 398.59999999403954,
+    "requests": 9,
+    "bytes": 316690
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 522.8000000119209,
+    "requests": 12,
+    "bytes": 498132
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 153.09999999403954,
+    "requests": 3,
+    "bytes": 83420
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 155.5,
+    "requests": 3,
+    "bytes": 80636
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 168.69999998807907,
+    "requests": 3,
+    "bytes": 97014
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 147.5,
+    "requests": 3,
+    "bytes": 82890
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 77.80000001192093,
+    "requests": 1,
+    "bytes": 2712
+   }
+  ],
+  "total_ms": 3424.399999976158,
+  "bytes": 1986378,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "landsat-truecolor",
+  "backend": "pmtiles:s3",
+  "wall_ms": 4572,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 561.7999999821186,
+    "requests": 5,
+    "bytes": 101958
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 411.30000001192093,
+    "requests": 9,
+    "bytes": 274000
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 499.5,
+    "requests": 12,
+    "bytes": 448926
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 388.60000002384186,
+    "requests": 9,
+    "bytes": 316690
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 526,
+    "requests": 12,
+    "bytes": 498132
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 156.90000000596046,
+    "requests": 3,
+    "bytes": 83420
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 163.30000001192093,
+    "requests": 3,
+    "bytes": 80636
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 153.2999999821186,
+    "requests": 3,
+    "bytes": 97014
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 166.80000001192093,
+    "requests": 3,
+    "bytes": 82890
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 69,
+    "requests": 1,
+    "bytes": 2712
+   }
+  ],
+  "total_ms": 3096.5000000298023,
+  "bytes": 1986378,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "landsat-truecolor",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 5473,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 709,
+    "requests": 5,
+    "bytes": 101958
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 484.5,
+    "requests": 9,
+    "bytes": 274000
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 772.4000000059605,
+    "requests": 12,
+    "bytes": 448926
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 532.4000000059605,
+    "requests": 9,
+    "bytes": 316690
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 664.6000000238419,
+    "requests": 12,
+    "bytes": 498132
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 196.2999999821186,
+    "requests": 3,
+    "bytes": 83420
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 186,
+    "requests": 3,
+    "bytes": 80636
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 178.2999999821186,
+    "requests": 3,
+    "bytes": 97014
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 189.60000002384186,
+    "requests": 3,
+    "bytes": 82890
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 83.30000001192093,
+    "requests": 1,
+    "bytes": 2712
+   }
+  ],
+  "total_ms": 3996.400000035763,
+  "bytes": 1986378,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "landsat-truecolor",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 4665,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 236.80000001192093,
+    "requests": 5,
+    "bytes": 101958
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 464.80000001192093,
+    "requests": 9,
+    "bytes": 274000
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 586.0999999940395,
+    "requests": 12,
+    "bytes": 448926
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 457.7999999821186,
+    "requests": 9,
+    "bytes": 316690
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 572,
+    "requests": 12,
+    "bytes": 498132
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 159.69999998807907,
+    "requests": 3,
+    "bytes": 83420
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 172,
+    "requests": 3,
+    "bytes": 80636
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 287.80000001192093,
+    "requests": 3,
+    "bytes": 97014
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 214,
+    "requests": 3,
+    "bytes": 82890
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 75.60000002384186,
+    "requests": 1,
+    "bytes": 2712
+   }
+  ],
+  "total_ms": 3226.600000023842,
+  "bytes": 1986378,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "landsat-truecolor",
+  "backend": "hybrid:direct",
+  "wall_ms": 3997,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 550.1999999880791,
+    "requests": 8,
+    "bytes": 85574
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 376.90000000596046,
+    "requests": 12,
+    "bytes": 274000
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 222.90000000596046,
+    "requests": 12,
+    "bytes": 448926
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 226.40000000596046,
+    "requests": 9,
+    "bytes": 316690
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 261.7000000178814,
+    "requests": 12,
+    "bytes": 498132
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 150.5,
+    "requests": 3,
+    "bytes": 83420
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 145.40000000596046,
+    "requests": 3,
+    "bytes": 80636
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 151.7999999821186,
+    "requests": 3,
+    "bytes": 97014
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 160.59999999403954,
+    "requests": 3,
+    "bytes": 82890
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 278,
+    "requests": 3,
+    "bytes": 2712
+   }
+  ],
+  "total_ms": 2524.4000000059605,
+  "bytes": 1969994,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "landsat-truecolor",
+  "backend": "hybrid:direct",
+  "wall_ms": 3776,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 470.19999998807907,
+    "requests": 8,
+    "bytes": 85574
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 353.69999998807907,
+    "requests": 12,
+    "bytes": 274000
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 203.30000001192093,
+    "requests": 12,
+    "bytes": 448926
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 241.89999997615814,
+    "requests": 9,
+    "bytes": 316690
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 251.90000000596046,
+    "requests": 12,
+    "bytes": 498132
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 131.80000001192093,
+    "requests": 3,
+    "bytes": 83420
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 138.40000000596046,
+    "requests": 3,
+    "bytes": 80636
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 167.90000000596046,
+    "requests": 3,
+    "bytes": 97014
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 150.40000000596046,
+    "requests": 3,
+    "bytes": 82890
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 247,
+    "requests": 3,
+    "bytes": 2712
+   }
+  ],
+  "total_ms": 2356.5,
+  "bytes": 1969994,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "landsat-truecolor",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 5312,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 689.5,
+    "requests": 8,
+    "bytes": 85574
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 1026.9000000059605,
+    "requests": 12,
+    "bytes": 274000
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 359.2000000178814,
+    "requests": 12,
+    "bytes": 448926
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 337.59999999403954,
+    "requests": 9,
+    "bytes": 316690
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 357.30000001192093,
+    "requests": 12,
+    "bytes": 498132
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 186,
+    "requests": 3,
+    "bytes": 83420
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 209.59999999403954,
+    "requests": 3,
+    "bytes": 80636
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 191.40000000596046,
+    "requests": 3,
+    "bytes": 97014
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 199.5,
+    "requests": 3,
+    "bytes": 82890
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 298.5,
+    "requests": 3,
+    "bytes": 2712
+   }
+  ],
+  "total_ms": 3855.5000000298023,
+  "bytes": 1969994,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "landsat-truecolor",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 4079,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 7,
+    "ms": 588.4000000059605,
+    "requests": 8,
+    "bytes": 85574
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 8,
+    "ms": 427.80000001192093,
+    "requests": 12,
+    "bytes": 274000
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 9,
+    "ms": 257.09999999403954,
+    "requests": 12,
+    "bytes": 448926
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 10,
+    "ms": 220.5,
+    "requests": 9,
+    "bytes": 316690
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 11,
+    "ms": 276.10000002384186,
+    "requests": 12,
+    "bytes": 498132
+   },
+   {
+    "step": "pan-1",
+    "zoom": 11,
+    "ms": 165.80000001192093,
+    "requests": 3,
+    "bytes": 83420
+   },
+   {
+    "step": "pan-2",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 11,
+    "ms": 119.30000001192093,
+    "requests": 3,
+    "bytes": 80636
+   },
+   {
+    "step": "pan-4",
+    "zoom": 11,
+    "ms": 135.69999998807907,
+    "requests": 3,
+    "bytes": 97014
+   },
+   {
+    "step": "pan-5",
+    "zoom": 11,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 11,
+    "ms": 144,
+    "requests": 3,
+    "bytes": 82890
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 9,
+    "ms": 283.40000000596046,
+    "requests": 3,
+    "bytes": 2712
+   }
+  ],
+  "total_ms": 2618.100000053644,
+  "bytes": 1969994,
+  "requests": 68,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "3dep-hillshade",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 6375,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 1151.5,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 613.2000000178814,
+    "requests": 6,
+    "bytes": 6299208
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 749.6999999880791,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 748.0999999940395,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 541.7999999821186,
+    "requests": 6,
+    "bytes": 6299208
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 244.5,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 197.80000001192093,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 253.60000002384186,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 224.7999999821186,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 256,
+    "requests": 2,
+    "bytes": 2099736
+   }
+  ],
+  "total_ms": 4981,
+  "bytes": 48293928,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "3dep-hillshade",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 5795,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 792.8999999761581,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 605.9000000059605,
+    "requests": 6,
+    "bytes": 6299208
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 667.1000000238419,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 665.6000000238419,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 558.3999999761581,
+    "requests": 6,
+    "bytes": 6299208
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 223.30000001192093,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 194.19999998807907,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 216.2999999821186,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 216.19999998807907,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 242.90000000596046,
+    "requests": 2,
+    "bytes": 2099736
+   }
+  ],
+  "total_ms": 4382.799999982119,
+  "bytes": 48293928,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "3dep-hillshade",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 5823,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 793.8999999761581,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 534.0999999940395,
+    "requests": 6,
+    "bytes": 6299208
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 696.5,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 741,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 553.6999999880791,
+    "requests": 6,
+    "bytes": 6299208
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 224.5,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 220.2000000178814,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 227.69999998807907,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 219,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 210.5,
+    "requests": 2,
+    "bytes": 2099736
+   }
+  ],
+  "total_ms": 4421.099999964237,
+  "bytes": 48293928,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "3dep-hillshade",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 5753,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 802.5999999940395,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 565.2000000178814,
+    "requests": 6,
+    "bytes": 6299208
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 720.6000000238419,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 683.8000000119209,
+    "requests": 8,
+    "bytes": 8398944
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 497.19999998807907,
+    "requests": 6,
+    "bytes": 6299208
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 223.2999999821186,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 209.90000000596046,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 193.80000001192093,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 240,
+    "requests": 2,
+    "bytes": 2099736
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 224.40000000596046,
+    "requests": 2,
+    "bytes": 2099736
+   }
+  ],
+  "total_ms": 4360.800000041723,
+  "bytes": 48293928,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "3dep-hillshade",
+  "backend": "ogc:direct",
+  "wall_ms": 3567,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 410.10000002384186,
+    "requests": 8,
+    "bytes": 935191
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 210,
+    "requests": 6,
+    "bytes": 724957
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 200.09999999403954,
+    "requests": 8,
+    "bytes": 882702
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 200.10000002384186,
+    "requests": 8,
+    "bytes": 824827
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 187,
+    "requests": 6,
+    "bytes": 572819
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 157.39999997615814,
+    "requests": 2,
+    "bytes": 193418
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 178.90000000596046,
+    "requests": 2,
+    "bytes": 198708
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 195.5,
+    "requests": 2,
+    "bytes": 190788
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 151.90000000596046,
+    "requests": 2,
+    "bytes": 189480
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 198.5,
+    "requests": 2,
+    "bytes": 274673
+   }
+  ],
+  "total_ms": 2089.5000000298023,
+  "bytes": 4987563,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "3dep-hillshade",
+  "backend": "ogc:direct",
+  "wall_ms": 3408,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 319.90000000596046,
+    "requests": 8,
+    "bytes": 935191
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 210.69999998807907,
+    "requests": 6,
+    "bytes": 724957
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 214.90000000596046,
+    "requests": 8,
+    "bytes": 882702
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 245.10000002384186,
+    "requests": 8,
+    "bytes": 824827
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 207.2999999821186,
+    "requests": 6,
+    "bytes": 572819
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 148.10000002384186,
+    "requests": 2,
+    "bytes": 193418
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 142.7000000178814,
+    "requests": 2,
+    "bytes": 198708
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 160.5,
+    "requests": 2,
+    "bytes": 190788
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 131.40000000596046,
+    "requests": 2,
+    "bytes": 189480
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 155.09999999403954,
+    "requests": 2,
+    "bytes": 274673
+   }
+  ],
+  "total_ms": 1935.7000000476837,
+  "bytes": 4987563,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "3dep-hillshade",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 3766,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 392,
+    "requests": 8,
+    "bytes": 935191
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 280.30000001192093,
+    "requests": 6,
+    "bytes": 724957
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 223.5,
+    "requests": 8,
+    "bytes": 882702
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 239.19999998807907,
+    "requests": 8,
+    "bytes": 824827
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 205.59999999403954,
+    "requests": 6,
+    "bytes": 572819
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 189.5,
+    "requests": 2,
+    "bytes": 193418
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 183.5,
+    "requests": 2,
+    "bytes": 198708
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 190.09999999403954,
+    "requests": 2,
+    "bytes": 190788
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 198.5,
+    "requests": 2,
+    "bytes": 189480
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 207.5,
+    "requests": 2,
+    "bytes": 274673
+   }
+  ],
+  "total_ms": 2309.699999988079,
+  "bytes": 4987563,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "3dep-hillshade",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 3333,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 272.40000000596046,
+    "requests": 8,
+    "bytes": 935191
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 181.40000000596046,
+    "requests": 6,
+    "bytes": 724957
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 221.5,
+    "requests": 8,
+    "bytes": 882702
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 204.19999998807907,
+    "requests": 8,
+    "bytes": 824827
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 199.7000000178814,
+    "requests": 6,
+    "bytes": 572819
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 166.19999998807907,
+    "requests": 2,
+    "bytes": 193418
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 162.80000001192093,
+    "requests": 2,
+    "bytes": 198708
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 158,
+    "requests": 2,
+    "bytes": 190788
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 163,
+    "requests": 2,
+    "bytes": 189480
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 167.2000000178814,
+    "requests": 2,
+    "bytes": 274673
+   }
+  ],
+  "total_ms": 1896.4000000357628,
+  "bytes": 4987563,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "3dep-hillshade",
+  "backend": "pmtiles:s3",
+  "wall_ms": 4152,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 916.5999999940395,
+    "requests": 9,
+    "bytes": 807104
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 272.80000001192093,
+    "requests": 6,
+    "bytes": 619550
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 345,
+    "requests": 8,
+    "bytes": 775474
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 375.7000000178814,
+    "requests": 8,
+    "bytes": 729728
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 266.30000001192093,
+    "requests": 6,
+    "bytes": 467924
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 104.40000000596046,
+    "requests": 2,
+    "bytes": 159590
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 113.5,
+    "requests": 2,
+    "bytes": 161240
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 105,
+    "requests": 2,
+    "bytes": 154000
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 105,
+    "requests": 2,
+    "bytes": 153588
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 111,
+    "requests": 2,
+    "bytes": 239722
+   }
+  ],
+  "total_ms": 2715.3000000417233,
+  "bytes": 4267920,
+  "requests": 47,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "3dep-hillshade",
+  "backend": "pmtiles:s3",
+  "wall_ms": 4065,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 823.7999999821186,
+    "requests": 9,
+    "bytes": 807104
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 273.30000001192093,
+    "requests": 6,
+    "bytes": 619550
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 355.69999998807907,
+    "requests": 8,
+    "bytes": 775474
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 343.80000001192093,
+    "requests": 8,
+    "bytes": 729728
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 277.7999999821186,
+    "requests": 6,
+    "bytes": 467924
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 126.40000000596046,
+    "requests": 2,
+    "bytes": 159590
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 123.2000000178814,
+    "requests": 2,
+    "bytes": 161240
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 119.59999999403954,
+    "requests": 2,
+    "bytes": 154000
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 106.09999999403954,
+    "requests": 2,
+    "bytes": 153588
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 126.10000002384186,
+    "requests": 2,
+    "bytes": 239722
+   }
+  ],
+  "total_ms": 2675.800000011921,
+  "bytes": 4267920,
+  "requests": 47,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "3dep-hillshade",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 5225,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 891.0999999940395,
+    "requests": 9,
+    "bytes": 807104
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 374.80000001192093,
+    "requests": 6,
+    "bytes": 619550
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 669.3000000119209,
+    "requests": 8,
+    "bytes": 775474
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 631.7999999821186,
+    "requests": 8,
+    "bytes": 729728
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 419.5,
+    "requests": 6,
+    "bytes": 467924
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 214.40000000596046,
+    "requests": 2,
+    "bytes": 159590
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 150.30000001192093,
+    "requests": 2,
+    "bytes": 161240
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 129.69999998807907,
+    "requests": 2,
+    "bytes": 154000
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 138.2999999821186,
+    "requests": 2,
+    "bytes": 153588
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 126,
+    "requests": 2,
+    "bytes": 239722
+   }
+  ],
+  "total_ms": 3745.199999988079,
+  "bytes": 4267920,
+  "requests": 47,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "3dep-hillshade",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 4259,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 545.3000000119209,
+    "requests": 9,
+    "bytes": 807104
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 341.89999997615814,
+    "requests": 6,
+    "bytes": 619550
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 435.2999999821186,
+    "requests": 8,
+    "bytes": 775474
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 346.19999998807907,
+    "requests": 8,
+    "bytes": 729728
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 287.5,
+    "requests": 6,
+    "bytes": 467924
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 106.80000001192093,
+    "requests": 2,
+    "bytes": 159590
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 117.7000000178814,
+    "requests": 2,
+    "bytes": 161240
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 343.69999998807907,
+    "requests": 2,
+    "bytes": 154000
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 126.7999999821186,
+    "requests": 2,
+    "bytes": 153588
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 135.69999998807907,
+    "requests": 2,
+    "bytes": 239722
+   }
+  ],
+  "total_ms": 2786.899999946356,
+  "bytes": 4267920,
+  "requests": 47,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "3dep-hillshade",
+  "backend": "hybrid:direct",
+  "wall_ms": 3302,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 355.7999999821186,
+    "requests": 8,
+    "bytes": 790720
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 205.09999999403954,
+    "requests": 6,
+    "bytes": 619550
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 187,
+    "requests": 8,
+    "bytes": 775474
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 169.7000000178814,
+    "requests": 8,
+    "bytes": 729728
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 162.7000000178814,
+    "requests": 6,
+    "bytes": 467924
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 125.7999999821186,
+    "requests": 2,
+    "bytes": 159590
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 145,
+    "requests": 2,
+    "bytes": 161240
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 180.7000000178814,
+    "requests": 2,
+    "bytes": 154000
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 154.69999998807907,
+    "requests": 2,
+    "bytes": 153588
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 157.39999997615814,
+    "requests": 2,
+    "bytes": 239722
+   }
+  ],
+  "total_ms": 1843.8999999761581,
+  "bytes": 4251536,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "3dep-hillshade",
+  "backend": "hybrid:direct",
+  "wall_ms": 3079,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 229.59999999403954,
+    "requests": 8,
+    "bytes": 790720
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 160.39999997615814,
+    "requests": 6,
+    "bytes": 619550
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 183.40000000596046,
+    "requests": 8,
+    "bytes": 775474
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 177.10000002384186,
+    "requests": 8,
+    "bytes": 729728
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 142.80000001192093,
+    "requests": 6,
+    "bytes": 467924
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 140.09999999403954,
+    "requests": 2,
+    "bytes": 159590
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 149.39999997615814,
+    "requests": 2,
+    "bytes": 161240
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 147.19999998807907,
+    "requests": 2,
+    "bytes": 154000
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 132.2999999821186,
+    "requests": 2,
+    "bytes": 153588
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 136.5,
+    "requests": 2,
+    "bytes": 239722
+   }
+  ],
+  "total_ms": 1598.7999999523163,
+  "bytes": 4251536,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "3dep-hillshade",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 3644,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 292.7000000178814,
+    "requests": 8,
+    "bytes": 790720
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 224.40000000596046,
+    "requests": 6,
+    "bytes": 619550
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 227.7000000178814,
+    "requests": 8,
+    "bytes": 775474
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 241.90000000596046,
+    "requests": 8,
+    "bytes": 729728
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 193.5,
+    "requests": 6,
+    "bytes": 467924
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 196.89999997615814,
+    "requests": 2,
+    "bytes": 159590
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 211.5,
+    "requests": 2,
+    "bytes": 161240
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 180.7000000178814,
+    "requests": 2,
+    "bytes": 154000
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 184.80000001192093,
+    "requests": 2,
+    "bytes": 153588
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 221.60000002384186,
+    "requests": 2,
+    "bytes": 239722
+   }
+  ],
+  "total_ms": 2175.700000077486,
+  "bytes": 4251536,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "3dep-hillshade",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 3234,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 12,
+    "ms": 343.10000002384186,
+    "requests": 8,
+    "bytes": 790720
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 13,
+    "ms": 168.5,
+    "requests": 6,
+    "bytes": 619550
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 14,
+    "ms": 174.7000000178814,
+    "requests": 8,
+    "bytes": 775474
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 15,
+    "ms": 172.40000000596046,
+    "requests": 8,
+    "bytes": 729728
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 16,
+    "ms": 157.90000000596046,
+    "requests": 6,
+    "bytes": 467924
+   },
+   {
+    "step": "pan-1",
+    "zoom": 16,
+    "ms": 115.09999999403954,
+    "requests": 2,
+    "bytes": 159590
+   },
+   {
+    "step": "pan-2",
+    "zoom": 16,
+    "ms": 150.89999997615814,
+    "requests": 2,
+    "bytes": 161240
+   },
+   {
+    "step": "pan-3",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 16,
+    "ms": 144.90000000596046,
+    "requests": 2,
+    "bytes": 154000
+   },
+   {
+    "step": "pan-5",
+    "zoom": 16,
+    "ms": 151.2000000178814,
+    "requests": 2,
+    "bytes": 153588
+   },
+   {
+    "step": "pan-6",
+    "zoom": 16,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 14,
+    "ms": 143.09999999403954,
+    "requests": 2,
+    "bytes": 239722
+   }
+  ],
+  "total_ms": 1721.8000000417233,
+  "bytes": 4251536,
+  "requests": 46,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "nisar-balanced",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 132755,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": null,
+    "requests": 12,
+    "bytes": 31458560
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 15317.59999999404,
+    "requests": 9,
+    "bytes": 28312704
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 6643,
+    "requests": 12,
+    "bytes": 37750272
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 3207.2000000178814,
+    "requests": 8,
+    "bytes": 25166848
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 2646.2000000178814,
+    "requests": 6,
+    "bytes": 18875136
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 1534.9000000059605,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 2051.5,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 1819.699999988079,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 2402.2999999821186,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 2775.4000000059605,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 3169.5999999940395,
+    "requests": 3,
+    "bytes": 9437568
+   }
+  ],
+  "total_ms": 41567.40000000596,
+  "bytes": 182459648,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "nisar-balanced",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 136395,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": null,
+    "requests": 12,
+    "bytes": 34604416
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 20563.30000001192,
+    "requests": 9,
+    "bytes": 28312704
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 6396.0999999940395,
+    "requests": 12,
+    "bytes": 37750272
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 2996.2999999821186,
+    "requests": 8,
+    "bytes": 25166848
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 2406.2000000178814,
+    "requests": 6,
+    "bytes": 18875136
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 1495.0999999940395,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 1974.5,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 2167.0999999940395,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 1977.7000000178814,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 2328.5,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 2889.7000000178814,
+    "requests": 3,
+    "bytes": 9437568
+   }
+  ],
+  "total_ms": 45194.5000000298,
+  "bytes": 185605504,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "nisar-balanced",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 137589,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": null,
+    "requests": 12,
+    "bytes": 34604416
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 20373.40000000596,
+    "requests": 9,
+    "bytes": 28312704
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 7411.5,
+    "requests": 12,
+    "bytes": 37750272
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 3056,
+    "requests": 8,
+    "bytes": 25166848
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 2307.800000011921,
+    "requests": 6,
+    "bytes": 18875136
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 2087,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 2162.199999988079,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 1981,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 2141.7000000178814,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 2362.300000011921,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 2531.7000000178814,
+    "requests": 3,
+    "bytes": 9437568
+   }
+  ],
+  "total_ms": 46414.600000053644,
+  "bytes": 185605504,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "nisar-balanced",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 131891,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": null,
+    "requests": 12,
+    "bytes": 34604416
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 16624,
+    "requests": 9,
+    "bytes": 28312704
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 6338.0999999940395,
+    "requests": 12,
+    "bytes": 37750272
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 3263.699999988079,
+    "requests": 8,
+    "bytes": 25166848
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 2232.4000000059605,
+    "requests": 6,
+    "bytes": 18875136
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 1400.8999999761581,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 1781.9000000059605,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 1955.2999999821186,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 1824.0999999940395,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 2102.5,
+    "requests": 2,
+    "bytes": 6291712
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 3164.100000023842,
+    "requests": 3,
+    "bytes": 9437568
+   }
+  ],
+  "total_ms": 40686.9999999702,
+  "bytes": 185605504,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "nisar-balanced",
+  "backend": "ogc:direct",
+  "wall_ms": 53027,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 12406.200000017881,
+    "requests": 12,
+    "bytes": 8331497
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 13819.90000000596,
+    "requests": 9,
+    "bytes": 7422300
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 8248.199999988079,
+    "requests": 12,
+    "bytes": 9833716
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 2618.800000011921,
+    "requests": 8,
+    "bytes": 6593028
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 1702.0999999940395,
+    "requests": 6,
+    "bytes": 3110341
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 1256.6000000238419,
+    "requests": 2,
+    "bytes": 1035416
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 1334.0999999940395,
+    "requests": 2,
+    "bytes": 1039678
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 1708.8999999761581,
+    "requests": 2,
+    "bytes": 1036765
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 1367.2999999821186,
+    "requests": 2,
+    "bytes": 1036810
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 1867.699999988079,
+    "requests": 2,
+    "bytes": 1038202
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 5160.199999988079,
+    "requests": 3,
+    "bytes": 2449303
+   }
+  ],
+  "total_ms": 51489.9999999702,
+  "bytes": 42927056,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "nisar-balanced",
+  "backend": "ogc:direct",
+  "wall_ms": 45742,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 4955.4000000059605,
+    "requests": 12,
+    "bytes": 8331497
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 13926.800000011921,
+    "requests": 9,
+    "bytes": 7422300
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 7494.300000011921,
+    "requests": 12,
+    "bytes": 9833716
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 2646,
+    "requests": 8,
+    "bytes": 6593028
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 1761.2000000178814,
+    "requests": 6,
+    "bytes": 3110341
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 1285.5999999940395,
+    "requests": 2,
+    "bytes": 1035416
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 1361,
+    "requests": 2,
+    "bytes": 1039678
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 1350.5,
+    "requests": 2,
+    "bytes": 1036765
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 1587.5,
+    "requests": 2,
+    "bytes": 1036810
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 1652,
+    "requests": 2,
+    "bytes": 1038202
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 6269.5,
+    "requests": 3,
+    "bytes": 2449303
+   }
+  ],
+  "total_ms": 44289.80000004172,
+  "bytes": 42927056,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "nisar-balanced",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 41915,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 3772.4000000059605,
+    "requests": 12,
+    "bytes": 8331497
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 14440.799999982119,
+    "requests": 9,
+    "bytes": 7422300
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 7097.699999988079,
+    "requests": 12,
+    "bytes": 9833716
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 1994.699999988079,
+    "requests": 8,
+    "bytes": 6593028
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 1716.2999999821186,
+    "requests": 6,
+    "bytes": 3110341
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 1193.9000000059605,
+    "requests": 2,
+    "bytes": 1035416
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 1276.5,
+    "requests": 2,
+    "bytes": 1039678
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 1426.6000000238419,
+    "requests": 2,
+    "bytes": 1036765
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 1330.5,
+    "requests": 2,
+    "bytes": 1036810
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 1533.5999999940395,
+    "requests": 2,
+    "bytes": 1038202
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 4696.9000000059605,
+    "requests": 3,
+    "bytes": 2449303
+   }
+  ],
+  "total_ms": 40479.89999997616,
+  "bytes": 42927056,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "nisar-balanced",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 5880,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 772.5,
+    "requests": 12,
+    "bytes": 8331497
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 691.2999999821186,
+    "requests": 9,
+    "bytes": 7422300
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 783.1999999880791,
+    "requests": 12,
+    "bytes": 9833716
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 570.8000000119209,
+    "requests": 8,
+    "bytes": 6593028
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 352.09999999403954,
+    "requests": 6,
+    "bytes": 3110341
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 192.09999999403954,
+    "requests": 2,
+    "bytes": 1035416
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 207.40000000596046,
+    "requests": 2,
+    "bytes": 1039678
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 207.69999998807907,
+    "requests": 2,
+    "bytes": 1036765
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 215.40000000596046,
+    "requests": 2,
+    "bytes": 1036810
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 198.19999998807907,
+    "requests": 2,
+    "bytes": 1038202
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 286.5,
+    "requests": 3,
+    "bytes": 2449303
+   }
+  ],
+  "total_ms": 4477.199999958277,
+  "bytes": 42927056,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "nisar-balanced",
+  "backend": "pmtiles:s3",
+  "wall_ms": 16264,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 3986.5999999940395,
+    "requests": 13,
+    "bytes": 6244696
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 2077.2000000178814,
+    "requests": 9,
+    "bytes": 5923054
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 2341.2000000178814,
+    "requests": 12,
+    "bytes": 7847704
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 3180,
+    "requests": 8,
+    "bytes": 5455972
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 852.3000000119209,
+    "requests": 6,
+    "bytes": 2332638
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 251.89999997615814,
+    "requests": 2,
+    "bytes": 758206
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 269.19999998807907,
+    "requests": 2,
+    "bytes": 764008
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 277.69999998807907,
+    "requests": 2,
+    "bytes": 781768
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 257.09999999403954,
+    "requests": 2,
+    "bytes": 776686
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 527,
+    "requests": 2,
+    "bytes": 775694
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 784.3999999761581,
+    "requests": 3,
+    "bytes": 1925308
+   }
+  ],
+  "total_ms": 14804.599999964237,
+  "bytes": 33585734,
+  "requests": 61,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "nisar-balanced",
+  "backend": "pmtiles:s3",
+  "wall_ms": 16899,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 3229.699999988079,
+    "requests": 13,
+    "bytes": 6244696
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 2069.399999976158,
+    "requests": 9,
+    "bytes": 5923054
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 3221,
+    "requests": 12,
+    "bytes": 7847704
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 3125.4000000059605,
+    "requests": 8,
+    "bytes": 5455972
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 921.1999999880791,
+    "requests": 6,
+    "bytes": 2332638
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 258,
+    "requests": 2,
+    "bytes": 758206
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 254.80000001192093,
+    "requests": 2,
+    "bytes": 764008
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 280.19999998807907,
+    "requests": 2,
+    "bytes": 781768
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 267.2999999821186,
+    "requests": 2,
+    "bytes": 776686
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 259.30000001192093,
+    "requests": 2,
+    "bytes": 775694
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 1504.4000000059605,
+    "requests": 3,
+    "bytes": 1925308
+   }
+  ],
+  "total_ms": 15390.699999958277,
+  "bytes": 33585734,
+  "requests": 61,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "nisar-balanced",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 10161,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 2052.4000000059605,
+    "requests": 13,
+    "bytes": 6244696
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 1189.6000000238419,
+    "requests": 9,
+    "bytes": 5923054
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 1553.9000000059605,
+    "requests": 12,
+    "bytes": 7847704
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 1053.7999999821186,
+    "requests": 8,
+    "bytes": 5455972
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 807.8000000119209,
+    "requests": 6,
+    "bytes": 2332638
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 341.90000000596046,
+    "requests": 2,
+    "bytes": 758206
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 125.30000001192093,
+    "requests": 2,
+    "bytes": 764008
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 418.59999999403954,
+    "requests": 2,
+    "bytes": 781768
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 292.39999997615814,
+    "requests": 2,
+    "bytes": 776686
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 406.09999999403954,
+    "requests": 2,
+    "bytes": 775694
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 487.19999998807907,
+    "requests": 3,
+    "bytes": 1925308
+   }
+  ],
+  "total_ms": 8729,
+  "bytes": 33585734,
+  "requests": 61,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "nisar-balanced",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 5336,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 867.6000000238419,
+    "requests": 13,
+    "bytes": 6244696
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 533.6999999880791,
+    "requests": 9,
+    "bytes": 5923054
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 708.4000000059605,
+    "requests": 12,
+    "bytes": 7847704
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 621.4000000059605,
+    "requests": 8,
+    "bytes": 5455972
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 291.40000000596046,
+    "requests": 6,
+    "bytes": 2332638
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 125.2000000178814,
+    "requests": 2,
+    "bytes": 758206
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 141.19999998807907,
+    "requests": 2,
+    "bytes": 764008
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 137.19999998807907,
+    "requests": 2,
+    "bytes": 781768
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 140.40000000596046,
+    "requests": 2,
+    "bytes": 776686
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 113.69999998807907,
+    "requests": 2,
+    "bytes": 775694
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 242.09999999403954,
+    "requests": 3,
+    "bytes": 1925308
+   }
+  ],
+  "total_ms": 3922.300000011921,
+  "bytes": 33585734,
+  "requests": 61,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "nisar-balanced",
+  "backend": "hybrid:direct",
+  "wall_ms": 15295,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 5431.0999999940395,
+    "requests": 12,
+    "bytes": 6228312
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 1453.699999988079,
+    "requests": 9,
+    "bytes": 5923054
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 2094.5999999940395,
+    "requests": 12,
+    "bytes": 7847704
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 1438.5999999940395,
+    "requests": 8,
+    "bytes": 5455972
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 750.7000000178814,
+    "requests": 6,
+    "bytes": 2332638
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 428.80000001192093,
+    "requests": 2,
+    "bytes": 758206
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 416.09999999403954,
+    "requests": 2,
+    "bytes": 764008
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 405.5,
+    "requests": 2,
+    "bytes": 781768
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 413.39999997615814,
+    "requests": 2,
+    "bytes": 776686
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 412.5,
+    "requests": 2,
+    "bytes": 775694
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 658.8000000119209,
+    "requests": 3,
+    "bytes": 1925308
+   }
+  ],
+  "total_ms": 13903.799999982119,
+  "bytes": 33569350,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "nisar-balanced",
+  "backend": "hybrid:direct",
+  "wall_ms": 11421,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 1699.699999988079,
+    "requests": 12,
+    "bytes": 6228312
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 1381.5,
+    "requests": 9,
+    "bytes": 5923054
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 2084.9000000059605,
+    "requests": 12,
+    "bytes": 7847704
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 1408.6000000238419,
+    "requests": 8,
+    "bytes": 5455972
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 715,
+    "requests": 6,
+    "bytes": 2332638
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 379.09999999403954,
+    "requests": 2,
+    "bytes": 758206
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 416.59999999403954,
+    "requests": 2,
+    "bytes": 764008
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 403.5,
+    "requests": 2,
+    "bytes": 781768
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 424.90000000596046,
+    "requests": 2,
+    "bytes": 776686
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 419.40000000596046,
+    "requests": 2,
+    "bytes": 775694
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 655,
+    "requests": 3,
+    "bytes": 1925308
+   }
+  ],
+  "total_ms": 9988.200000017881,
+  "bytes": 33569350,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "nisar-balanced",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 7582,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 1288.0999999940395,
+    "requests": 12,
+    "bytes": 6228312
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 832.5999999940395,
+    "requests": 9,
+    "bytes": 5923054
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 944.3999999761581,
+    "requests": 12,
+    "bytes": 7847704
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 641.8000000119209,
+    "requests": 8,
+    "bytes": 5455972
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 418.69999998807907,
+    "requests": 6,
+    "bytes": 2332638
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 291.7000000178814,
+    "requests": 2,
+    "bytes": 758206
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 326.19999998807907,
+    "requests": 2,
+    "bytes": 764008
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 325.7000000178814,
+    "requests": 2,
+    "bytes": 781768
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 411.2999999821186,
+    "requests": 2,
+    "bytes": 776686
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 333.09999999403954,
+    "requests": 2,
+    "bytes": 775694
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 374.90000000596046,
+    "requests": 3,
+    "bytes": 1925308
+   }
+  ],
+  "total_ms": 6188.499999970198,
+  "bytes": 33569350,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "nisar-balanced",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 5317,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 9,
+    "ms": 675.8000000119209,
+    "requests": 12,
+    "bytes": 6228312
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 10,
+    "ms": 541.0999999940395,
+    "requests": 9,
+    "bytes": 5923054
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 11,
+    "ms": 710.1999999880791,
+    "requests": 12,
+    "bytes": 7847704
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 12,
+    "ms": 495.69999998807907,
+    "requests": 8,
+    "bytes": 5455972
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 13,
+    "ms": 269.09999999403954,
+    "requests": 6,
+    "bytes": 2332638
+   },
+   {
+    "step": "pan-1",
+    "zoom": 13,
+    "ms": 185,
+    "requests": 2,
+    "bytes": 758206
+   },
+   {
+    "step": "pan-2",
+    "zoom": 13,
+    "ms": 173.5,
+    "requests": 2,
+    "bytes": 764008
+   },
+   {
+    "step": "pan-3",
+    "zoom": 13,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 13,
+    "ms": 204.30000001192093,
+    "requests": 2,
+    "bytes": 781768
+   },
+   {
+    "step": "pan-5",
+    "zoom": 13,
+    "ms": 174.80000001192093,
+    "requests": 2,
+    "bytes": 776686
+   },
+   {
+    "step": "pan-6",
+    "zoom": 13,
+    "ms": 166.5,
+    "requests": 2,
+    "bytes": 775694
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 11,
+    "ms": 277.09999999403954,
+    "requests": 3,
+    "bytes": 1925308
+   }
+  ],
+  "total_ms": 3873.0999999940395,
+  "bytes": 33569350,
+  "requests": 60,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "goes-lst",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 11982,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 7177.5999999940395,
+    "requests": 8,
+    "bytes": 18875236
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 1799.5,
+    "requests": 6,
+    "bytes": 18875136
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 610.3999999761581,
+    "requests": 2,
+    "bytes": 3145908
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 192.10000002384186,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 194.69999998807907,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 237.5,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 237.19999998807907,
+    "requests": 4,
+    "bytes": 200
+   }
+  ],
+  "total_ms": 10448.999999970198,
+  "bytes": 40896792,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "goes-lst",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 6452,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1731.2000000178814,
+    "requests": 8,
+    "bytes": 18875236
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 1753,
+    "requests": 6,
+    "bytes": 18875136
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 646.7999999821186,
+    "requests": 2,
+    "bytes": 3145908
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 175.69999998807907,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 221,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 186.09999999403954,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 193.09999999403954,
+    "requests": 4,
+    "bytes": 200
+   }
+  ],
+  "total_ms": 4906.899999976158,
+  "bytes": 40896792,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "goes-lst",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 7760,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 2355,
+    "requests": 8,
+    "bytes": 18875236
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 2199.800000011921,
+    "requests": 6,
+    "bytes": 18875136
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 677.5999999940395,
+    "requests": 2,
+    "bytes": 3145908
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 208.59999999403954,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 234.59999999403954,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 228.09999999403954,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 262.90000000596046,
+    "requests": 4,
+    "bytes": 200
+   }
+  ],
+  "total_ms": 6166.5999999940395,
+  "bytes": 40896792,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "goes-lst",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 6178,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1517.0999999940395,
+    "requests": 8,
+    "bytes": 18875236
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 1896.4000000059605,
+    "requests": 6,
+    "bytes": 18875136
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 336.69999998807907,
+    "requests": 2,
+    "bytes": 3145908
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 211.80000001192093,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 216.10000002384186,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 220.80000001192093,
+    "requests": 2,
+    "bytes": 104
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 244.7999999821186,
+    "requests": 4,
+    "bytes": 200
+   }
+  ],
+  "total_ms": 4643.700000017881,
+  "bytes": 40896792,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "goes-lst",
+  "backend": "ogc:direct",
+  "wall_ms": 9910,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 6865.5,
+    "requests": 8,
+    "bytes": 963707
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 665.3000000119209,
+    "requests": 6,
+    "bytes": 1085824
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 151.30000001192093,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 187.5,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 136.40000000596046,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 176.80000001192093,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 171.69999998807907,
+    "requests": 4,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 8354.500000029802,
+  "bytes": 2049531,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "goes-lst",
+  "backend": "ogc:direct",
+  "wall_ms": 5406,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 2645.4000000059605,
+    "requests": 8,
+    "bytes": 963707
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 624.0999999940395,
+    "requests": 6,
+    "bytes": 1085824
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 145.69999998807907,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 104.40000000596046,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 109.80000001192093,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 106.80000001192093,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 166.80000001192093,
+    "requests": 4,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 3903.0000000298023,
+  "bytes": 2049531,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "goes-lst",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 3906,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 970.5999999940395,
+    "requests": 8,
+    "bytes": 963707
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 533.2000000178814,
+    "requests": 6,
+    "bytes": 1085824
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 180,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 159.90000000596046,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 157.5,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 163.5,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 167.2000000178814,
+    "requests": 4,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 2331.900000035763,
+  "bytes": 2049531,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "goes-lst",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 2701,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 242.30000001192093,
+    "requests": 8,
+    "bytes": 963707
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 192.80000001192093,
+    "requests": 6,
+    "bytes": 1085824
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 128.40000000596046,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 122,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 146.59999999403954,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 156.40000000596046,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 137.59999999403954,
+    "requests": 4,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 1126.1000000238419,
+  "bytes": 2049531,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "goes-lst",
+  "backend": "pmtiles:s3",
+  "wall_ms": 3016,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1025.199999988079,
+    "requests": 6,
+    "bytes": 616572
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 259.5,
+    "requests": 5,
+    "bytes": 707042
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 30.69999998807907,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 31.69999998807907,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 32.80000001192093,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 34,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 32.80000001192093,
+    "requests": 0,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 1446.699999988079,
+  "bytes": 1323614,
+  "requests": 11,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "goes-lst",
+  "backend": "pmtiles:s3",
+  "wall_ms": 2747,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 764.5,
+    "requests": 6,
+    "bytes": 616572
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 269.10000002384186,
+    "requests": 5,
+    "bytes": 707042
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 25,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 32.599999994039536,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 33.79999998211861,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 32.900000005960464,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 17.600000023841858,
+    "requests": 0,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 1175.5000000298023,
+  "bytes": 1323614,
+  "requests": 11,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "goes-lst",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 2829,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 776.5999999940395,
+    "requests": 6,
+    "bytes": 616572
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 297.7000000178814,
+    "requests": 5,
+    "bytes": 707042
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 30.100000023841858,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 33.29999998211861,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 34.400000005960464,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 30.899999976158142,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 33,
+    "requests": 0,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 1236,
+  "bytes": 1323614,
+  "requests": 11,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "goes-lst",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 2332,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 355.80000001192093,
+    "requests": 6,
+    "bytes": 616572
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 255.80000001192093,
+    "requests": 5,
+    "bytes": 707042
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 31.399999976158142,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 31.400000005960464,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 34.30000001192093,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 28.900000005960464,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 17.400000005960464,
+    "requests": 0,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 755.0000000298023,
+  "bytes": 1323614,
+  "requests": 11,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "goes-lst",
+  "backend": "hybrid:direct",
+  "wall_ms": 8998,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 4369.600000023842,
+    "requests": 8,
+    "bytes": 602386
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 2492.0999999940395,
+    "requests": 6,
+    "bytes": 709240
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 127.7000000178814,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 93.60000002384186,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 113.89999997615814,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 113.10000002384186,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 140.7999999821186,
+    "requests": 4,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 7450.800000041723,
+  "bytes": 1311626,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "goes-lst",
+  "backend": "hybrid:direct",
+  "wall_ms": 7241,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 2637.5,
+    "requests": 8,
+    "bytes": 602386
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 2497.9000000059605,
+    "requests": 6,
+    "bytes": 709240
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 117.59999999403954,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 113.59999999403954,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 107.59999999403954,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 91.30000001192093,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 110.30000001192093,
+    "requests": 4,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 5675.800000011921,
+  "bytes": 1311626,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "goes-lst",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 3362,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 626,
+    "requests": 8,
+    "bytes": 602386
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 385.40000000596046,
+    "requests": 6,
+    "bytes": 709240
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 149.90000000596046,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 154.10000002384186,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 156.7999999821186,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 155.5,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 164.09999999403954,
+    "requests": 4,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 1791.800000011921,
+  "bytes": 1311626,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "goes-lst",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 2569,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 191,
+    "requests": 8,
+    "bytes": 602386
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 5,
+    "ms": 180.40000000596046,
+    "requests": 6,
+    "bytes": 709240
+   },
+   {
+    "step": "pan-1",
+    "zoom": 5,
+    "ms": 116.09999999403954,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-2",
+    "zoom": 5,
+    "ms": 115.59999999403954,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 5,
+    "ms": 134.19999998807907,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 5,
+    "ms": 124.09999999403954,
+    "requests": 2,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 5,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 139.40000000596046,
+    "requests": 4,
+    "bytes": 0
+   }
+  ],
+  "total_ms": 1000.7999999821186,
+  "bytes": 1311626,
+  "requests": 26,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "viirs-lst",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 43852,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 19381.40000000596,
+    "requests": 8,
+    "bytes": 16778240
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 3439.5999999940395,
+    "requests": 6,
+    "bytes": 12583680
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 4148.800000011921,
+    "requests": 8,
+    "bytes": 16778240
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 1311.199999988079,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 1464,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 1312.9000000059605,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 1310.300000011921,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 10002.800000011921,
+    "requests": 2,
+    "bytes": 4194560
+   }
+  ],
+  "total_ms": 42371.0000000298,
+  "bytes": 67112960,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "viirs-lst",
+  "backend": "dev-tiler:direct",
+  "wall_ms": 37372,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 13580.09999999404,
+    "requests": 8,
+    "bytes": 16778240
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 4101.799999982119,
+    "requests": 6,
+    "bytes": 12583680
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 3936.9000000059605,
+    "requests": 8,
+    "bytes": 16778240
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 1701.0999999940395,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 1361.800000011921,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 1248.5999999940395,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 1371.7999999821186,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 8592.699999988079,
+    "requests": 2,
+    "bytes": 4194560
+   }
+  ],
+  "total_ms": 35894.799999952316,
+  "bytes": 67112960,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "viirs-lst",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 31084,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 13108.40000000596,
+    "requests": 8,
+    "bytes": 16778240
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 3121,
+    "requests": 6,
+    "bytes": 12583680
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 1739,
+    "requests": 8,
+    "bytes": 16778240
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 1447.2999999821186,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 1462.4000000059605,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 700.4000000059605,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 706.5,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 7257.4000000059605,
+    "requests": 2,
+    "bytes": 4194560
+   }
+  ],
+  "total_ms": 29542.40000000596,
+  "bytes": 67112960,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "viirs-lst",
+  "backend": "dev-tiler:cloudfront",
+  "wall_ms": 7552,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1473.2000000178814,
+    "requests": 8,
+    "bytes": 16778240
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 1337.800000011921,
+    "requests": 6,
+    "bytes": 12583680
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 1212.7000000178814,
+    "requests": 8,
+    "bytes": 16778240
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 420.7999999821186,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 399.5,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 397.40000000596046,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 406.19999998807907,
+    "requests": 2,
+    "bytes": 4194560
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 430.69999998807907,
+    "requests": 2,
+    "bytes": 4194560
+   }
+  ],
+  "total_ms": 6078.300000011921,
+  "bytes": 67112960,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "viirs-lst",
+  "backend": "ogc:direct",
+  "wall_ms": 8420,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1199,
+    "requests": 8,
+    "bytes": 534354
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 974.2999999821186,
+    "requests": 6,
+    "bytes": 676982
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 1592.5999999940395,
+    "requests": 8,
+    "bytes": 772173
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 570.4000000059605,
+    "requests": 2,
+    "bytes": 2471
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 636.8999999761581,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 538.8999999761581,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 571.8000000119209,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 769,
+    "requests": 2,
+    "bytes": 128043
+   }
+  ],
+  "total_ms": 6852.899999946356,
+  "bytes": 2120599,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "viirs-lst",
+  "backend": "ogc:direct",
+  "wall_ms": 7544,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1019.5999999940395,
+    "requests": 8,
+    "bytes": 534354
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 1220.4000000059605,
+    "requests": 6,
+    "bytes": 676982
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 692.6000000238419,
+    "requests": 8,
+    "bytes": 772173
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 586.9000000059605,
+    "requests": 2,
+    "bytes": 2471
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 553.3000000119209,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 531.7000000178814,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 571.0999999940395,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 875.2999999821186,
+    "requests": 2,
+    "bytes": 128043
+   }
+  ],
+  "total_ms": 6050.900000035763,
+  "bytes": 2120599,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "viirs-lst",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 7097,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1140,
+    "requests": 8,
+    "bytes": 534354
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 898.5999999940395,
+    "requests": 6,
+    "bytes": 676982
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 611.7999999821186,
+    "requests": 8,
+    "bytes": 772173
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 544.6999999880791,
+    "requests": 2,
+    "bytes": 2471
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 517.5999999940395,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 597,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 530.2000000178814,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 697.2000000178814,
+    "requests": 2,
+    "bytes": 128043
+   }
+  ],
+  "total_ms": 5537.0999999940395,
+  "bytes": 2120599,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "viirs-lst",
+  "backend": "ogc:cloudfront",
+  "wall_ms": 7104,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 745.5,
+    "requests": 8,
+    "bytes": 534354
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 736.1999999880791,
+    "requests": 6,
+    "bytes": 676982
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 1510.7000000178814,
+    "requests": 8,
+    "bytes": 772173
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 440.5,
+    "requests": 2,
+    "bytes": 2471
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 435.90000000596046,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 451.90000000596046,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 409,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 853.6000000238419,
+    "requests": 2,
+    "bytes": 128043
+   }
+  ],
+  "total_ms": 5583.300000041723,
+  "bytes": 2120599,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "viirs-lst",
+  "backend": "pmtiles:s3",
+  "wall_ms": 5851,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1748,
+    "requests": 8,
+    "bytes": 456576
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 824,
+    "requests": 6,
+    "bytes": 662760
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 1248.5,
+    "requests": 8,
+    "bytes": 1281580
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 140.40000000596046,
+    "requests": 1,
+    "bytes": 240
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 35.39999997615814,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 32.70000001788139,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 33,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 246.10000002384186,
+    "requests": 2,
+    "bytes": 63462
+   }
+  ],
+  "total_ms": 4308.100000023842,
+  "bytes": 2464618,
+  "requests": 25,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "viirs-lst",
+  "backend": "pmtiles:s3",
+  "wall_ms": 6272,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1881.300000011921,
+    "requests": 8,
+    "bytes": 456576
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 1170.5999999940395,
+    "requests": 6,
+    "bytes": 662760
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 1185.199999988079,
+    "requests": 8,
+    "bytes": 1281580
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 139.80000001192093,
+    "requests": 1,
+    "bytes": 240
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 32.30000001192093,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 33.80000001192093,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 28.099999994039536,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 238.2999999821186,
+    "requests": 2,
+    "bytes": 63462
+   }
+  ],
+  "total_ms": 4709.4000000059605,
+  "bytes": 2464618,
+  "requests": 25,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "viirs-lst",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 3773,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 781.0999999940395,
+    "requests": 8,
+    "bytes": 456576
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 459.40000000596046,
+    "requests": 6,
+    "bytes": 662760
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 706.8999999761581,
+    "requests": 8,
+    "bytes": 1281580
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 67.39999997615814,
+    "requests": 1,
+    "bytes": 240
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 26.80000001192093,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 31.700000017881393,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 33.39999997615814,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 122,
+    "requests": 2,
+    "bytes": 63462
+   }
+  ],
+  "total_ms": 2228.6999999582767,
+  "bytes": 2464618,
+  "requests": 25,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "viirs-lst",
+  "backend": "pmtiles:cloudfront",
+  "wall_ms": 3027,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 450.40000000596046,
+    "requests": 8,
+    "bytes": 456576
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 322.59999999403954,
+    "requests": 6,
+    "bytes": 662760
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 416.30000001192093,
+    "requests": 8,
+    "bytes": 1281580
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 66.40000000596046,
+    "requests": 1,
+    "bytes": 240
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 34.099999994039536,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 31.5,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 33.29999998211861,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 138.5,
+    "requests": 2,
+    "bytes": 63462
+   }
+  ],
+  "total_ms": 1493.0999999940395,
+  "bytes": 2464618,
+  "requests": 25,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "viirs-lst",
+  "backend": "hybrid:direct",
+  "wall_ms": 5931,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 1109.5999999940395,
+    "requests": 8,
+    "bytes": 441288
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 354.60000002384186,
+    "requests": 6,
+    "bytes": 662760
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 422.7000000178814,
+    "requests": 8,
+    "bytes": 1281580
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 576.5,
+    "requests": 2,
+    "bytes": 1336
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 562.1999999880791,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 521,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 602.3000000119209,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 246.39999997615814,
+    "requests": 2,
+    "bytes": 63462
+   }
+  ],
+  "total_ms": 4395.300000011921,
+  "bytes": 2457002,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "viirs-lst",
+  "backend": "hybrid:direct",
+  "wall_ms": 5703,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 844.0999999940395,
+    "requests": 8,
+    "bytes": 441288
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 417.10000002384186,
+    "requests": 6,
+    "bytes": 662760
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 437.19999998807907,
+    "requests": 8,
+    "bytes": 1281580
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 617.3000000119209,
+    "requests": 2,
+    "bytes": 1336
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 532.1000000238419,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 527,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 530.7000000178814,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 251.09999999403954,
+    "requests": 2,
+    "bytes": 63462
+   }
+  ],
+  "total_ms": 4156.600000053644,
+  "bytes": 2457002,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "cold",
+  "product": "viirs-lst",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 5373,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 747.2000000178814,
+    "requests": 8,
+    "bytes": 441288
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 354.40000000596046,
+    "requests": 6,
+    "bytes": 662760
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 350.09999999403954,
+    "requests": 8,
+    "bytes": 1281580
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 516.9000000059605,
+    "requests": 2,
+    "bytes": 1336
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 519.5999999940395,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 612,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 553.1999999880791,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 225.5,
+    "requests": 2,
+    "bytes": 63462
+   }
+  ],
+  "total_ms": 3878.9000000059605,
+  "bytes": 2457002,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ },
+ {
+  "run": 0,
+  "pass": "warm",
+  "product": "viirs-lst",
+  "backend": "hybrid:cloudfront",
+  "wall_ms": 4577,
+  "rows": [
+   {
+    "step": "load",
+    "zoom": 4,
+    "ms": 638,
+    "requests": 8,
+    "bytes": 441288
+   },
+   {
+    "step": "zoom-in-1",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-2",
+    "zoom": 4,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "zoom-in-3",
+    "zoom": 5,
+    "ms": 232,
+    "requests": 6,
+    "bytes": 662760
+   },
+   {
+    "step": "zoom-in-4",
+    "zoom": 6,
+    "ms": 198.90000000596046,
+    "requests": 8,
+    "bytes": 1281580
+   },
+   {
+    "step": "pan-1",
+    "zoom": 6,
+    "ms": 444.90000000596046,
+    "requests": 2,
+    "bytes": 1336
+   },
+   {
+    "step": "pan-2",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-3",
+    "zoom": 6,
+    "ms": 442.90000000596046,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-4",
+    "zoom": 6,
+    "ms": 494.5,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "pan-5",
+    "zoom": 6,
+    "ms": 0,
+    "requests": 0,
+    "bytes": 0
+   },
+   {
+    "step": "pan-6",
+    "zoom": 6,
+    "ms": 469,
+    "requests": 2,
+    "bytes": 2192
+   },
+   {
+    "step": "zoom-out",
+    "zoom": 4,
+    "ms": 120.59999999403954,
+    "requests": 2,
+    "bytes": 63462
+   }
+  ],
+  "total_ms": 3040.800000011921,
+  "bytes": 2457002,
+  "requests": 32,
+  "errors": 0,
+  "page_errors": []
+ }
+]
