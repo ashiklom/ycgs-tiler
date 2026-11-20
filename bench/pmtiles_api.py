@@ -144,7 +144,7 @@ async def main() -> None:
     pids = CORE if a.products == "core" else list(P.products()) if a.products == "all" else a.products.split(",")
     tokens = Tokens()
     rows = []
-    for run in range(a.runs):
+    for n in range(a.runs):
         if "cloudfront" in a.variants:
             from targets import invalidate
 
@@ -159,7 +159,7 @@ async def main() -> None:
                     except Exception as e:  # noqa: BLE001 - e.g. no archive for this product
                         print(f"pmtiles {variant} {pid}: {type(e).__name__}: {e}")
                         continue
-                    r.update(run=run, **{"pass": pass_})
+                    r.update(run=n, **{"pass": pass_})
                     rows.append(r)
                     print(f"pmtiles   {variant:11s} {pid:20s} {pass_} {r['path_ms']:8.0f} ms (fetch {r['fetch_ms']:.0f}, "
                           f"stitch {r['stitch_ms']:.0f})  {r['found']}/{r['tiles']} tiles  {r['requests']} req  "
