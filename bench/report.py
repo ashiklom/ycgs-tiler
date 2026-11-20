@@ -123,10 +123,11 @@ def cold_section(d: Path) -> list[str]:
     for f in sorted(d.glob("cold-*.json")):
         rows = load(f)
         groups = defaultdict(list)
+        label = f.stem.removeprefix("cold-")  # e.g. slim-fresh / slim-used: the same back-end in two states
         for r in rows:
-            groups[(r["backend"], r["deployment"], r["request"])].append(r)
+            groups[(label, r["deployment"], r["request"])].append(r)
         for (b, dep, req), rs in sorted(groups.items()):
-            ok = [r for r in rs if r["status"] == 200]
+            ok = [r for r in rs if 200 <= r["status"] < 400]
             inits = [i["ms"] for r in rs for i in r["init"] if i["phase"] == "init"]
             timeouts = sum(1 for r in rs for i in r["init"] if i["status"] == "timeout")
             body.append([b, dep, req, f"{len(ok)}/{len(rs)}", ms(med([r["cold_ms"] for r in rs])),
@@ -134,7 +135,7 @@ def cold_section(d: Path) -> list[str]:
                          ms(med(inits)), timeouts])
     if not body:
         return []
-    return table(body, ["Back-end", "Deployment", "Request", "200 OK", "Cold (median)", "Cold (max)", "Next request",
+    return table(body, ["Back-end", "Deployment", "Request", "OK", "Cold (median)", "Cold (max)", "Next request",
                         "Init phase", "Init timeouts"]) + [""]
 
 
