@@ -27,6 +27,7 @@ import json
 import logging
 import os
 import re
+import time
 from urllib.parse import parse_qsl, urlencode
 
 import anyio
@@ -74,11 +75,22 @@ def _register(body: dict) -> str:
 lookups.register("pc-search", _register)
 
 
+# Planetary Computer's registered searches expire (a stale id answers 410 Gone):
+# re-register at most this often.
+PC_SEARCH_TTL_S = 600
+
+
 @functools.lru_cache(maxsize=512)
-def pc_search(body_json: str) -> str:
-    """Planetary Computer mosaic id for a search (registered once, then cached here and in the lookup cache)."""
+def _pc_search(body_json: str, epoch: int) -> str:
     body = json.loads(body_json)
-    return lookups.cached("pc-search", body, ttl=7 * 86400)
+    return lookups.cached("pc-search", {**body, "_epoch": epoch}, ttl=PC_SEARCH_TTL_S,
+                          compute=lambda: _register(body))
+
+
+def pc_search(body_json: str) -> str:
+    """Planetary Computer mosaic id for a search: registered, then cached (here and in the lookup cache) for
+    PC_SEARCH_TTL_S at most."""
+    return _pc_search(body_json, int(time.time() // PC_SEARCH_TTL_S))
 
 
 # endregion pc-search

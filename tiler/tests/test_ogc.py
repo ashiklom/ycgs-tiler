@@ -130,3 +130,15 @@ def test_cors_preflight_allows_the_token(client):
         "Origin": "http://localhost:8090", "Access-Control-Request-Method": "GET",
         "Access-Control-Request-Headers": "authorization"})
     assert r.status_code == 200 and "authorization" in r.headers["access-control-allow-headers"].lower()
+
+
+def test_pc_search_ids_are_renewed(monkeypatch):
+    calls = []
+    monkeypatch.setattr(R, "_register", lambda body: calls.append(1) or f"id{len(calls)}")
+    R._pc_search.cache_clear()
+    t = [1000.0]
+    monkeypatch.setattr(R.time, "time", lambda: t[0])
+    assert R.pc_search('{"a": 1}') == "id1"
+    assert R.pc_search('{"a": 1}') == "id1"
+    t[0] += R.PC_SEARCH_TTL_S
+    assert R.pc_search('{"a": 1}') == "id2"
