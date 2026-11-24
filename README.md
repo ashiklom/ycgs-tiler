@@ -22,7 +22,8 @@ This repository holds OpenTofu modules and code. Deployments are stacks in
 [ycgs-aws-infra](https://github.com/ycgs-lab/ycgs-aws-infra) (`stacks/ycgs-tiler/01-shared` ... `05-hybrid`) that
 call these modules.
 
-**Results: [docs/results.md](docs/results.md).**
+**Results: [docs/results.md](docs/results.md).** The benchmark stacks were destroyed on 2026-11-24 after the
+benchmarks; `stacks/ycgs-tiler/README.md` in ycgs-aws-infra says how to re-create them.
 
 ## Layout
 
