@@ -121,7 +121,7 @@ def native_target(prod: P.Product, variant: str, tokens: Tokens) -> Target | Non
 
 
 def ogc_target(backend: str, prod: P.Product, variant: str, tokens: Tokens,
-               provider: str | None = None) -> Target:
+               provider: str | None = None, when: str | None = None) -> Target:
     """variant: direct | cloudfront, optionally +proxy (outside providers fetched by the Lambda)."""
     base = endpoints(backend, variant.split("+")[0])[prod.deployment]
     params: dict[str, str] = {}
@@ -129,6 +129,8 @@ def ogc_target(backend: str, prod: P.Product, variant: str, tokens: Tokens,
         params["upstream"] = "proxy"
     if provider:
         params["provider"] = provider
+    if when:
+        params["datetime"] = when
 
     def url_for(z, x, y):
         return f"{base}/xyz/{prod.id}/{z}/{x}/{y}.png" + (f"?{_q(params)}" if params else ""), tokens.header()

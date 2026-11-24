@@ -430,6 +430,9 @@ async def amain() -> None:
     s = sub.add_parser("sample")
     s.add_argument("--products", default="all")
     s.add_argument("--out-dir", required=True)
+    s.add_argument("--datetime", help="time step of the sample (default: each product's representative time)")
+    s.add_argument("--partial", action="store_true",
+                   help="leave out the finest zoom level (a hybrid then renders those tiles: partial coverage)")
     for x in (b, s):
         x.add_argument("--format", choices=["webp", "png"], default="webp")
         x.add_argument("--landsat-source", choices=["pc", "aws"], default="pc")
@@ -456,9 +459,12 @@ async def amain() -> None:
         jobs = []
         for pid in pids:
             p = P.get(pid)
-            per = P.period(p, None)
+            per = P.period(p, a.datetime)
             stamp = per.start.strftime("%Y%m%dT%H%M") if per else "static"
-            jobs.append((pid, None, None, Path(a.out_dir) / pid / f"{stamp}.{a.format}.pmtiles", None, sample_tiles(p)))
+            tiles = sample_tiles(p)
+            if a.partial:
+                tiles = [t for t in tiles if t[0] < p.max_zoom]
+            jobs.append((pid, None, None, Path(a.out_dir) / pid / f"{stamp}.{a.format}.pmtiles", a.datetime, tiles))
 
     for pid, bbox, zr, out, when, *tiles in ([*j, None] if len(j) == 5 else j for j in jobs):
         rep = await build(pid, bbox, zr, out, a.format, when, a.landsat_source, a.concurrency,

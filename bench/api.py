@@ -30,7 +30,7 @@ CORE = [
 ]
 
 
-def build_targets(backend: str, variant: str, pids: list[str], tokens: Tokens) -> list[T.Target]:
+def build_targets(backend: str, variant: str, pids: list[str], tokens: Tokens, when: str | None = None) -> list[T.Target]:
     out = []
     for pid in pids:
         prod = T.P.get(pid)
@@ -45,10 +45,10 @@ def build_targets(backend: str, variant: str, pids: list[str], tokens: Tokens) -
             # Proxying only changes products from outside providers.
             if "+proxy" in variant and prod.default_provider == "tiler":
                 continue
-            out.append(T.ogc_target(backend, prod, variant, tokens))
+            out.append(T.ogc_target(backend, prod, variant, tokens, when=when))
             # Products with an outside default and our tiler as an alternative: both.
             if "tiler" in prod.providers and prod.default_provider != "tiler" and "+proxy" not in variant:
-                out.append(T.ogc_target(backend, prod, variant, tokens, provider="tiler"))
+                out.append(T.ogc_target(backend, prod, variant, tokens, provider="tiler", when=when))
     return out
 
 
@@ -78,6 +78,7 @@ async def main() -> None:
     ap.add_argument("--products", default="core", help="core | all | comma-separated ids")
     ap.add_argument("--runs", type=int, default=2)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--datetime", help="dispatchers only: this time step for every product (default: each one's own)")
     ap.add_argument("--warmup", action="store_true",
                     help="first one unrecorded path per deployment and variant (Lambdas scaled up and initialized)")
     a = ap.parse_args()
@@ -98,7 +99,7 @@ async def main() -> None:
                 print(f"invalidating {backend}'s CloudFront cache", flush=True)
                 T.invalidate(backend)
             for variant in a.variants.split(","):
-                for t in build_targets(backend, variant, pids, tokens):
+                for t in build_targets(backend, variant, pids, tokens, a.datetime):
                     rows += await run_target(t, tokens, run)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
