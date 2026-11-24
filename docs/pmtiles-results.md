@@ -99,3 +99,5 @@ Per scene, from the CONUS day: 209 tiles, 8.49 MB, 175 vCPU-seconds of Batch tim
   provider's.
 - Storage dominates at scale: a full-record archive costs about $2,000 a month in S3 Standard against $20,000 once
   for compute; Intelligent-Tiering or Glacier Instant Retrieval would cut storage of rarely viewed years.
+- Building next to the data matters: the Black Marble 2024 partial sample (58 tiles) took 24.5 min from a laptop
+  (NASA HDF5 over HTTPS), against 2.4 min for the 108-tile full sample on Batch in us-west-2.

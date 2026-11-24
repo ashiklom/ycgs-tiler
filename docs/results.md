@@ -1,7 +1,8 @@
 # Results: which tiler design
 
-First round, 2026-11-19. Full tables: [benchmarks/2026-11-19.md](benchmarks/2026-11-19.md) (API, browser and
-cold starts), [pmtiles-results.md](pmtiles-results.md) (building PMTiles), [slim.md](slim.md) (smaller Lambdas).
+First round, 2026-11-19, with idle cold starts and partial coverage added 2026-11-24. Full tables:
+[benchmarks/2026-11-19.md](benchmarks/2026-11-19.md) (API, browser and cold starts),
+[benchmarks/2026-11-24.md](benchmarks/2026-11-24.md) (idle cold starts, hybrid with partial coverage), [pmtiles-results.md](pmtiles-results.md) (building PMTiles), [slim.md](slim.md) (smaller Lambdas).
 Method: [benchmarks.md](benchmarks.md). Every number is the time to load all the tiles of a 13-view pan + zoom
 session over New Haven (30-72 tiles per product), from a laptop on the US East Coast.
 
@@ -38,10 +39,14 @@ session in 1-15 s; the dispatcher behind CloudFront in 1-6 s once warm, except o
    to store ([pmtiles-results.md](pmtiles-results.md)). They suit settled, often-viewed layers and time steps.
 4. **The hybrid gets PMTiles speed where it has them** and falls back to rendering; with only the benchmark samples
    pre-generated it served 2,888 of the 3,040 tiles of the sessions from them (the rest: tiles left out of the
-   archives as empty, which it renders or redirects). It is the natural production shape:
+   archives as empty, which it renders or redirects). With partial coverage (archives without the finest zoom),
+   a session costs in proportion to what is rendered: Black Marble 20.5 s cold, against 3.8 s fully pre-generated
+   and 31 s rendered ([benchmarks/2026-11-24.md](benchmarks/2026-11-24.md)); products that render fast (GOES,
+   ERA5) gain little. It is the natural production shape:
    pre-generate the popular, render the long tail, one API.
 5. **SnapStart off makes cold starts the main risk.** Container images initialize for over 10 s when Lambda hasn't
-   cached them (right after a deploy, or after a quiet spell): Lambda then initializes again inside the request and
+   cached them (right after a deploy, or after a quiet spell: after five idle days the first request to each
+   function took 5-31 s and three of nine were 503s): Lambda then initializes again inside the request and
    API Gateway's 30 s limit produces 503s. After use, an image cold start is 3.5-4.5 s. Zip packages on the managed
    runtime take a predictable 3-5 s, and a small router Lambda answers everything that needs no rendering in ~1.3 s
    cold ([slim.md](slim.md); ported to Bowerbird as
@@ -67,7 +72,6 @@ front-end, deployed per region next to the data, with:
 
 ## Not covered yet
 
-- Hybrid behaviour with partial coverage (a session that mixes PMTiles and rendering).
 - Real GPUs and slower networks in the browser runs; users far from us-east-1.
 - Concurrency: many users at once (Lambda scaling, reserved concurrency, provider rate limits).
 - The `scripts/aws-tests/tiler.sh` end-to-end run for the Bowerbird PR.

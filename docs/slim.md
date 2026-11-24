@@ -31,20 +31,26 @@ a layer that is rarely used, and rebuilt differently on every deploy, is seldom 
 
 ## Results
 
-Forced cold starts (`bench/cold.py`: a new version of each function, then one request), measured in two cache
-states: right after a deploy ("fresh"), and after an hour or two of benchmark traffic ("used"). Image numbers are
-the dev tiler and hybrid stacks (the same image as the dispatcher); slim numbers are `06-slim`.
+Forced cold starts (`bench/cold.py`: a new version of each function, then one request), measured in three cache
+states: right after a deploy ("fresh"), after an hour or two of benchmark traffic ("used", both 2026-11-19), and
+after five days without a request ("idle", 2026-11-24). Image numbers are the dev tiler, dispatcher and hybrid stacks
+(one image); slim numbers are `06-slim`.
 
-| Cold request | Image, fresh | Image, used | Zip + router, fresh | Zip + router, used |
-|---|---|---|---|---|
-| Needs no rendering (`/healthz`, `/collections`, an outside provider's redirect) | 4 s to a 503 at 30 s | 3.5-4.5 s | 1.1-1.7 s | 1.3-1.7 s |
-| Rendered tile, ecmwf | 4.5 s | 3.6-5.1 s | 6.7-7.6 s | 7.4-7.9 s |
-| Rendered tile, noaa | 10-19 s | 0.5-6.9 s | 9.8-10.5 s | 9.5-10.2 s |
-| Rendered tile, nasa | 12 s to a 503 | 4.4-11 s | 13.3-13.7 s | 14.9-15.5 s |
-| Init phase | over 10 s (Lambda's limit) every time | within the limit | tiler 3-5 s (unpack 1.4-2.7 s, import 1.5-2.7 s) | same |
+| Cold request | Image, fresh | Image, used | Image, idle | Zip + router, fresh | Zip + router, used | Zip + router, idle |
+|---|---|---|---|---|---|---|
+| Needs no rendering (`/healthz`, `/collections`, an outside provider's redirect) | 4 s to a 503 at 30 s | 3.5-4.5 s | first request 5-31 s, 3 of 9 503s | 1.1-1.7 s | 1.3-1.7 s | 1.3-2.3 s |
+| Rendered tile, ecmwf | 4.5 s | 3.6-5.1 s | 4.2-7.4 s* | 6.7-7.6 s | 7.4-7.9 s | 7.3-7.6 s |
+| Rendered tile, noaa | 10-19 s | 0.5-6.9 s | 3.9-12 s* | 9.8-10.5 s | 9.5-10.2 s | 9.5-9.6 s |
+| Rendered tile, nasa | 12 s to a 503 | 4.4-11 s | 4.6-11.5 s* | 13.3-13.7 s | 14.9-15.5 s | 15.4-20.6 s |
+| Init phase | over 10 s (Lambda's limit) every time | within the limit | 10 s timeouts on 7 of the first requests | tiler 3-5 s (unpack 1.4-2.7 s, import 1.5-2.7 s) | same | 2.9-4.7 s |
+
+\*Measured right after the `/healthz` probe of the same function, which had already loaded much of the image.
 
 So:
 
+- **After five idle days, images behaved like a fresh deploy:** the first cold request to each function took
+  5-31 s, three of nine ended in a 503, and init timed out at 10 s. The router answered in 1.3-2.3 s and the zip
+  tiler initialized in 2.9-4.7 s, as before.
 - **The image's cold start depends on Lambda's image cache.** A freshly deployed or rarely used image initializes
   for over 10 s (Lambda then initializes again inside the request, and API Gateway's 30 s limit turns some first
   requests into 503s); once Lambda has cached it, a cold start is 3.5-4.5 s. Production Bowerbird is lightly used

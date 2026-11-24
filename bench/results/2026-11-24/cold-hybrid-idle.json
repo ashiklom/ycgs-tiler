@@ -1,0 +1,156 @@
+[
+ {
+  "backend": "hybrid",
+  "deployment": "ecmwf",
+  "run": 0,
+  "request": "healthz",
+  "status": 503,
+  "cold_ms": 30960,
+  "warm_status": 200,
+  "warm_ms": 14669,
+  "init": [
+   {
+    "phase": "init",
+    "status": "timeout",
+    "ms": 9999
+   },
+   {
+    "phase": "invoke",
+    "status": "timeout",
+    "ms": 30000
+   },
+   {
+    "phase": "init",
+    "status": "timeout",
+    "ms": 10000
+   }
+  ]
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "ecmwf",
+  "run": 0,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 3939,
+  "warm_status": 200,
+  "warm_ms": 861,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "nasa",
+  "run": 0,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 16007,
+  "warm_status": 200,
+  "warm_ms": 709,
+  "init": [
+   {
+    "phase": "init",
+    "status": "timeout",
+    "ms": 9999
+   }
+  ]
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "nasa",
+  "run": 0,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 4567,
+  "warm_status": 200,
+  "warm_ms": 939,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "noaa",
+  "run": 0,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 8395,
+  "warm_status": 200,
+  "warm_ms": 262,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "noaa",
+  "run": 0,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 4805,
+  "warm_status": 200,
+  "warm_ms": 376,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "ecmwf",
+  "run": 1,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 7489,
+  "warm_status": 200,
+  "warm_ms": 910,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "ecmwf",
+  "run": 1,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 4343,
+  "warm_status": 200,
+  "warm_ms": 830,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "nasa",
+  "run": 1,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 4902,
+  "warm_status": 200,
+  "warm_ms": 694,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "nasa",
+  "run": 1,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 5033,
+  "warm_status": 200,
+  "warm_ms": 958,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "noaa",
+  "run": 1,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 610,
+  "warm_status": 200,
+  "warm_ms": 4076,
+  "init": []
+ },
+ {
+  "backend": "hybrid",
+  "deployment": "noaa",
+  "run": 1,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 3032,
+  "warm_status": 200,
+  "warm_ms": 329,
+  "init": []
+ }
+]

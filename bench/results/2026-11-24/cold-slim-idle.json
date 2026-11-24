@@ -1,0 +1,222 @@
+[
+ {
+  "backend": "slim",
+  "deployment": "ecmwf",
+  "run": 0,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 2006,
+  "warm_status": 200,
+  "warm_ms": 803,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "ecmwf",
+  "run": 0,
+  "request": "collections",
+  "status": 200,
+  "cold_ms": 1709,
+  "warm_status": 200,
+  "warm_ms": 824,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "ecmwf",
+  "run": 0,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 7305,
+  "warm_status": 200,
+  "warm_ms": 1238,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "nasa",
+  "run": 0,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 1962,
+  "warm_status": 200,
+  "warm_ms": 649,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "nasa",
+  "run": 0,
+  "request": "collections",
+  "status": 200,
+  "cold_ms": 1762,
+  "warm_status": 200,
+  "warm_ms": 346,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "nasa",
+  "run": 0,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 15412,
+  "warm_status": 200,
+  "warm_ms": 1266,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "noaa",
+  "run": 0,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 1549,
+  "warm_status": 200,
+  "warm_ms": 203,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "noaa",
+  "run": 0,
+  "request": "collections",
+  "status": 200,
+  "cold_ms": 1066,
+  "warm_status": 200,
+  "warm_ms": 204,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "noaa",
+  "run": 0,
+  "request": "redirect",
+  "status": 302,
+  "cold_ms": 2071,
+  "warm_status": 302,
+  "warm_ms": 175,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "noaa",
+  "run": 0,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 9580,
+  "warm_status": 200,
+  "warm_ms": 758,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "ecmwf",
+  "run": 1,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 1440,
+  "warm_status": 200,
+  "warm_ms": 807,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "ecmwf",
+  "run": 1,
+  "request": "collections",
+  "status": 200,
+  "cold_ms": 1911,
+  "warm_status": 200,
+  "warm_ms": 804,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "ecmwf",
+  "run": 1,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 7581,
+  "warm_status": 200,
+  "warm_ms": 1537,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "nasa",
+  "run": 1,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 1920,
+  "warm_status": 200,
+  "warm_ms": 356,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "nasa",
+  "run": 1,
+  "request": "collections",
+  "status": 200,
+  "cold_ms": 1535,
+  "warm_status": 200,
+  "warm_ms": 362,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "nasa",
+  "run": 1,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 20590,
+  "warm_status": 200,
+  "warm_ms": 1154,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "noaa",
+  "run": 1,
+  "request": "healthz",
+  "status": 200,
+  "cold_ms": 1458,
+  "warm_status": 200,
+  "warm_ms": 215,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "noaa",
+  "run": 1,
+  "request": "collections",
+  "status": 200,
+  "cold_ms": 1625,
+  "warm_status": 200,
+  "warm_ms": 246,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "noaa",
+  "run": 1,
+  "request": "redirect",
+  "status": 302,
+  "cold_ms": 2288,
+  "warm_status": 302,
+  "warm_ms": 201,
+  "init": []
+ },
+ {
+  "backend": "slim",
+  "deployment": "noaa",
+  "run": 1,
+  "request": "tile",
+  "status": 200,
+  "cold_ms": 9348,
+  "warm_status": 200,
+  "warm_ms": 841,
+  "init": []
+ }
+]

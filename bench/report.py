@@ -48,8 +48,31 @@ API_COLS = [
 ]
 
 
+def partial_section(d: Path) -> list[str]:
+    """Hybrid with partial PMTiles coverage (api-partial-<product>.json) against full coverage (api-full.json)
+    and the dispatcher rendering everything."""
+    files = sorted(d.glob("api-partial-*.json"))
+    if not files:
+        return []
+    full = {(r["product"], r["variant"], r["pass"]): r["summary"] for r in load(d / "api-full.json")
+            if r.get("run", 0) >= 0}
+    body = []
+    for f in files:
+        rows = [r for r in load(f) if r.get("run", 0) >= 0]
+        by = {(r["backend"], r["variant"], r["pass"]): r["summary"] for r in rows}
+        pid = rows[0]["product"]
+        for variant in ("direct", "cloudfront"):
+            for pass_ in ("cold", "warm"):
+                h, o, fu = by.get(("hybrid", variant, pass_)), by.get(("ogc", variant, pass_)), full.get((pid, variant, pass_))
+                body.append([pid, variant, pass_, ms(fu["path_ms"]) if fu else "–", ms(h["path_ms"]) if h else "–",
+                             ms(o["path_ms"]) if o else "–"])
+    return table(body, ["Product", "Variant", "Pass", "Hybrid, full coverage", "Hybrid, partial coverage",
+                        "Dispatcher, no PMTiles"]) + [""]
+
+
 def api_section(d: Path) -> list[str]:
-    rows = [r for f in sorted(d.glob("api-*.json")) for r in load(f) if r.get("run", 0) >= 0] + [
+    rows = [r for f in sorted(d.glob("api-*.json")) if not f.name.startswith(("api-partial-", "api-full"))
+            for r in load(f) if r.get("run", 0) >= 0] + [
         {"backend": "pmtiles", "variant": r["variant"], "product": r["product"], "provider": "pmtiles",
          "pass": r["pass"], "summary": {"path_ms": r["path_ms"], "bytes": r["bytes"], "errors": 0, "requests": r["requests"],
                                         "total_p50": None, "cache_hits": 0}}
@@ -152,6 +175,12 @@ def main() -> None:
         out += ["## API level (Lambdas warmed up first)", "",
                 ("Empty cells: the variant is the same as another for that product (back-end 1's CloudFront variant only "
                 "changes the tiler's products; proxying only changes products from outside providers)."), ""] + sec
+    pt = partial_section(d)
+    if pt:
+        out += ["## Hybrid with partial PMTiles coverage", "",
+                ("Archives without the finest zoom level, at another time step than the full samples: the hybrid "
+                 "reads the coarser tiles from PMTiles and renders the finest ones. Full coverage: the benchmark "
+                 "samples at the representative time, run in the same session."), ""] + pt
     b = browser_section(d)
     if b:
         out += ["## Browser (front-end, Playwright, software WebGL)", "",
