@@ -42,7 +42,7 @@ after five days without a request ("idle", 2026-11-24). Image numbers are the de
 | Rendered tile, ecmwf | 4.5 s | 3.6-5.1 s | 4.2-7.4 s* | 6.7-7.6 s | 7.4-7.9 s | 7.3-7.6 s |
 | Rendered tile, noaa | 10-19 s | 0.5-6.9 s | 3.9-12 s* | 9.8-10.5 s | 9.5-10.2 s | 9.5-9.6 s |
 | Rendered tile, nasa | 12 s to a 503 | 4.4-11 s | 4.6-11.5 s* | 13.3-13.7 s | 14.9-15.5 s | 15.4-20.6 s |
-| Init phase | over 10 s (Lambda's limit) every time | within the limit | 10 s timeouts on 7 of the first requests | tiler 3-5 s (unpack 1.4-2.7 s, import 1.5-2.7 s) | same | 2.9-4.7 s |
+| Init phase | over 10 s (Lambda's limit) every time | within the limit | 10 s init timeouts in 5 of the 9 functions | tiler 3-5 s (unpack 1.4-2.7 s, import 1.5-2.7 s) | same | 2.9-4.7 s |
 
 \*Measured right after the `/healthz` probe of the same function, which had already loaded much of the image.
 
